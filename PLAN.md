@@ -1,7 +1,7 @@
 # GM HYBRID CLUB — Plano do site premium
 
 > Memória do projeto entre sessões. Fluxo: skill `site-premium-animado` (MGLabs).
-> **Fase atual: 2 — Conceito. 3 direções prontas em `prototypes/fase2/`. AGUARDANDO o Miguel escolher ou misturar.**
+> **Fase atual: 6 — Crítica (ciclo 1 feito). Direção B aprovada em 16/12. AGUARDANDO aprovação do Miguel para o ciclo 2 e o preview.**
 > Última atualização: 16/12/2026
 
 ---
@@ -232,5 +232,67 @@ O que mais limita agora:
 
 Skills: `design-taste-frontend` e `animation-vocabulary` instaladas em `.claude/skills` e lidas diretamente; ainda não carregadas como skill nesta sessão (precisa reiniciar). Conflito anotado: a taste-skill proíbe grão, shader e movimento ligado ao scroll em páginas de serviço. Prevalece a `site-premium-animado` (o movimento ligado ao scroll é o momento de assinatura), mas sigo as regras dela de legenda, bordas iguais, hover e nada inventado. Impeccable, review-animations, web-design-guidelines e agent-browser ficam para a Fase 6.
 
-## 8. Notas da rubrica (ciclos da Fase 6)
+## 8. Decisão da Fase 2
+- **Direção B, "O Split", aprovada pelo Miguel (16/12).**
+- Cor: laranja-pista com parcimônia (costura, botão principal, uma palavra de destaque por seção, progresso). Sobre fundo claro usa `#c9380d` (contraste). Logo sempre branca. `?cor=pb` mostra a variante P&B.
+- As seções que a B não tinha (manifesto, como funciona, para quem é, alunos, sobre) foram desenhadas na linguagem da B.
+
+## 9. Fases 3–5 — site (16/12)
+
+Stack: React 19 + TypeScript + Vite 8 + Tailwind 4 + GSAP 3.15 (ScrollTrigger, SplitText, @gsap/react) + Motion (LazyMotion). Pré-renderização no build (`scripts/prerender.mjs`): HTML pronto + CSS embutido.
+
+Estrutura: `src/data/content.ts` (todo o texto, sem preços) · `src/components/*` · `src/index.css` (tokens em `@theme`, escala fluida com `clamp()`) · `public/photos/web` (WebP 480/768/1023) · `assets-src/` (originais, P&B e recortes; fora do build).
+
+Rodar: `npm i && npm run dev` · build: `npm run build && npx vite preview`.
+
+### Partitura de movimento (implementada)
+| Seção | Gatilho | O que se move | Duração / easing | Função |
+|---|---|---|---|---|
+| Hero | Load | Metades deslizam para o lugar, FORTE sobe, RÁPIDO entra inclinado, atletas sobem (só transform, sem opacidade: não atrasa o LCP) | 1,1–1,4 s `expo.out`, stagger 80 ms | Abrir o palco |
+| Hero | Scroll scrub (pin 200%) | Palavras se afastam e somem → metades abrem como portas → HYBRID estica (`font-stretch` 50→100%) → atletas juntos → logo desenha (traço → preenchimento) | scrub 0,6 | **Momento de assinatura** |
+| Manifesto | Scroll scrub | Palavras acendem na ordem de leitura; FORÇA (condensada) e VELOCIDADE (itálico largo) em laranja | scrub | Ritmo de leitura |
+| Método | Pin horizontal (desktop) | 4 painéis passam como raias; foto revela por clip-path; número gigante em parallax; bolinha laranja corre na raia | scrub 0,5 / 1 s `expo.out` | Sequência |
+| Títulos de seção | Entrar na tela | Linha a linha em máscara (SplitText) | 0,9 s `expo.out`, stagger 70 ms | Hierarquia |
+| Como funciona | Hover | Raia desenha em laranja, título desliza 12 px | 0,5–0,7 s `expo.out` | Feedback |
+| Contato | Hover | Botão magnético (mola Motion) | stiffness 220 / damping 18 | Convite final |
+| Menu mobile | Toque | Abre por clip-path, links entram em mola | 0,5 s | Navegação |
+| Global | — | Hover em botões (sobe 2 px, pressiona 0,98), sublinhado que desenha, zoom 1,03 nas fotos | 220 ms | Microinterações |
+
+Movimento reduzido: sem pin, sem scrub, manifesto aceso, pilares empilhados; todo o conteúdo visível (testado).
+
+## 10. Fase 6 — ciclo 1 (16/12)
+
+| Critério | Nota | Por quê |
+|---|---|---|
+| Ideia | 4 | "Um atleta, duas velocidades" aparece na abertura, no manifesto (força/velocidade) e nas raias |
+| Momento de assinatura | 4 | Portas + HYBRID + logo funcionam; o trecho entre as portas e o HYBRID ainda é rápido demais |
+| Fidelidade à marca | 5 | P&B, logo protagonista, laranja só como sinal |
+| Tipografia e composição | 4 | Contraste forte de escala/eixo; "Sobre" ainda é a seção mais fraca (falta conteúdo real) |
+| Qualidade do movimento | 4 | Easing e ritmo consistentes; falta revisar com review-animations |
+| Acabamento | 3 | Selos [CONFIRMAR] à vista (proposital); primeira tela no celular apertada; "Sobre" depende do cliente |
+| Performance e acessibilidade | 4 | Ver números abaixo |
+
+Medições (Lighthouse 12, celular, `vite preview` local):
+- Throttling simulado: Performance 80 · Acessibilidade 100 · Boas práticas 100 · SEO 66 (o `noindex` + `robots.txt Disallow` são propositais: é proposta) · FCP 3,0 s · LCP 4,2 s · CLS 0,002 · TBT 110 ms. O simulado conta o JS (162 KB gzip) no caminho da 1ª pintura mesmo com HTML pré-renderizado.
+- Throttling devtools (real): Performance 85 · FCP 1,0 s · LCP 1,9 s · CLS 0,002 · TBT 570 ms.
+- Alvos: LCP ✅ (real) · CLS ✅ · Acessibilidade ✅ · Performance 90+ ❌ (85–80). Próximo ganho: reduzir JS/hidratação (TBT) e adiar a criação dos ScrollTriggers abaixo da dobra.
+- Teclado: 1º Tab = "Pular para o conteúdo". Console sem erros. Sem rolagem lateral (390 px).
+- Vídeos da revisão: `docs/review/site-desktop.mp4`, `docs/review/site-mobile.mp4`.
+
+Não rodado ainda (honestidade): Impeccable (`polish` + detector), review-animations e web-design-guidelines não estão instalados nesta sessão; agent-browser substituído por Playwright. Ficam para o ciclo 2.
+
+### Ciclo 2 (proposto)
+1. Segurar mais o estado HYBRID + logo no scroll (pin 200% → 260%) e suavizar a passagem portas → híbrido.
+2. Primeira tela no celular: menos texto sobre a foto, botões mais baixos.
+3. Reduzir TBT: dividir o JS (Motion só no menu/CTA), criar os ScrollTriggers abaixo da dobra sob demanda.
+4. Rodar Impeccable, review-animations e web-design-guidelines e corrigir o que apontarem.
+5. Gerar `share.jpg` (OG) a partir da abertura.
+
+## 11. [CONFIRMAR] visíveis no site
+- Como funciona: etapas (ordem e texto deduzidos do site atual)
+- Para quem é: os 3 perfis
+- Sobre: nome completo, formação/CREF, história curta, Instagram
+- Rodapé: Instagram
+
+## 12. Notas da rubrica (próximos ciclos)
 _(preencher)_
