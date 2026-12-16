@@ -1,0 +1,211 @@
+# GM HYBRID CLUB — Plano do site premium
+
+> Memória do projeto entre sessões. Fluxo: skill `site-premium-animado` (MGLabs).
+> **Fase atual: 1 — Discovery (parcial). Bloqueado: arquivos de logo e fotos.**
+> Última atualização: 16/12/2026
+
+---
+
+## 0. Modo e escopo
+
+| Item | Decisão |
+|---|---|
+| Modo | **Site oficial** (o cliente já tem um site básico e quer um melhor). `[CONFIRMAR com o Miguel]` |
+| Tipo | Landing page única (one-page) com âncoras |
+| Stack | React 19 + TypeScript + Vite + Tailwind 4 + GSAP (ScrollTrigger, SplitText) + Motion |
+| Deploy | Netlify (o cliente já usa: `gmhybridclub.netlify.app`) |
+| Domínio | Ainda não tem. Sugerir `gmhybridclub.com.br` `[CONFIRMAR disponibilidade e compra]` |
+| Idioma | Português (Brasil) |
+| Preços/orçamento | **Fora do site.** A seção "Planos" vira "Acompanhamento" sem valores; todo CTA leva ao WhatsApp |
+| Conversão | WhatsApp: `https://wa.me/message/OOP23MHMHNQLD1` (link do site atual) |
+
+---
+
+## 1. Discovery
+
+### 1.1 O que foi aberto de verdade
+| Fonte | Como | Resultado |
+|---|---|---|
+| gmhybridclub.netlify.app | Firecrawl (HTML bruto + screenshot de página inteira). O proxy desta sessão bloqueia o host para curl | OK: textos, CSS e paleta lidos |
+| joaocastro.fit | Firecrawl (markdown + branding + screenshot) | OK |
+
+### 1.2 Conteúdo atual do cliente (aproveitável)
+- **Nome:** GM HYBRID CLUB. **Tagline:** "Forte e rápido." / kicker "Musculação × Corrida"
+- **Proposta:** consultoria online de treino híbrido (musculação + corrida) "para quem não quer escolher entre construir um físico forte e correr cada vez melhor".
+- **Pilares:** 01 Força (Musculação), 02 Performance (Corrida), 03 Individual (Seu plano).
+- **O que o acompanhamento inclui** (dos planos, sem preço): treino personalizado, musculação + corrida, estratégia híbrida completa, ajustes de treino durante o ciclo, acompanhamento online. Existem modalidades mensal e trimestral (citar só como "ciclos", sem valores).
+- **Depoimentos reais:** Ariela Mel, Gabriel M, Thalita C (textos no site atual; usar como estão).
+- **Manifesto:** "Não é só treinar. É aprender a treinar melhor. O objetivo é transformar força e velocidade em uma performance que você consegue sustentar."
+- **CTA final:** "Pronto para ficar forte e correr rápido? Fale comigo e descubra qual estratégia faz mais sentido para o seu objetivo."
+
+### 1.3 Identidade visual atual
+| Token | Valor | Uso no site atual |
+|---|---|---|
+| Fundo | `#080808` | Quase preto |
+| Card | `#111111` / `#0D0D0D` | Superfícies |
+| Texto | `#F5F5F5` | Off-white |
+| Muted | `#A5A5A5`, `#888` | Apoio e o "E" do título |
+| Linha | `#252525` | Divisórias 1px |
+| Seção invertida | `#F2F2F2` com texto `#090909` | CTA final |
+| Tipografia | Arial 900, caixa alta, tracking −6px | Títulos gigantes |
+| Raio | 0–4px | Cantos secos |
+
+Leitura: marca **monocromática, preto e branco, seca e esportiva**. A logo (GM com "HYBRIDCLUB" embaixo, branca sobre preto) confirma. O redesign mantém o P&B como DNA e acrescenta temperatura e no máximo um acento (ver 2.4).
+
+### 1.4 Inventário de assets
+| Arquivo | O que mostra | Status |
+|---|---|---|
+| Logo GM / HYBRIDCLUB (branca sobre preto) | Marca oficial | **Faltando.** Não está no site (lá a logo é texto em Arial). Miguel tem o arquivo no chat |
+| Foto 1: cliente correndo ao ar livre, pose de bíceps | Força + outdoor | **Faltando.** Miguel tem no chat |
+| Foto 2: cliente correndo de perfil | Velocidade | **Faltando.** Miguel tem no chat |
+
+O site atual **não tem nenhuma imagem** (`<img>` ou background). Tudo vem do Miguel.
+
+Pedidos de asset, por prioridade:
+1. Logo em **SVG** ou PNG grande com fundo transparente (se só houver PNG sobre preto, vetorizo).
+2. As 2 fotos na **resolução original** (não o print do WhatsApp/Instagram).
+3. Desejável: 4 a 8 fotos extras (academia/levantamento, treino de corrida, prova, close de tênis/mãos/giz). Com 2 fotos só, o site fica no limite, porque toda seção com imagem repete as mesmas. Alternativa: rodar a skill `find-photos-instagram` no perfil do cliente `[CONFIRMAR @ do Instagram]`.
+
+Tratamento previsto: recorte do atleta nas duas fotos (PNG/WebP com transparência) para o 2.5D da hero; gradação P&B de alto contraste com grão para igualar luz e cor entre fotos tiradas em momentos diferentes; versões AVIF/WebP 640/1024/1600/2400 com `sharp`.
+
+### 1.5 Referência de nicho: joaocastro.fit (o que levar e o que não copiar)
+| Técnica | Leva? | Como fica no GM |
+|---|---|---|
+| Hero com foto do treinador sangrando à direita + título em caixa alta | Sim, a ideia | Composição própria: split força/velocidade, não foto única |
+| Linha de "batimento" (ECG) como divisor de seção | Não copiar | Assinatura própria: **linha de pace/raia de pista** (ver conceito) |
+| Método em etapas numeradas com foto fixa (sticky) que troca | Sim, a técnica | "Como funciona" com pin e troca de foto/estado |
+| Antes e depois com slider | Só com material real | `[CONFIRMAR]` se o cliente tem fotos de alunos autorizadas |
+| Fotos P&B com tratamento uniforme | Sim | Gradação P&B própria com grão |
+| Azul `#1E5BFF` + Lexend Exa | Não | Paleta e tipografia próprias |
+| Bloco "Sobre" com linha do tempo e fotos | Sim, a estrutura | Precisa da história do cliente `[CONFIRMAR]` |
+| Preços/planilhas | Não | Fora do escopo por pedido |
+
+Referências de nível alto a abrir na Fase 1 (pendente, com navegador): 2–4 sites da biblioteca (60fps.design, refero, directoryyy) focando em **pin de split-screen**, **tipografia variável em scroll** e **marquee editorial**. Registrar técnica específica por site.
+
+### 1.6 Riscos
+- **Assets:** só 2 fotos → teto visual limitado e repetição. Maior risco do projeto.
+- **Conteúdo do treinador:** nome completo, formação, CREF, história, Instagram ainda desconhecidos → `[CONFIRMAR]`.
+- **Domínio:** sem domínio próprio; SEO e credibilidade dependem dele.
+- **Ambiente:** esta sessão não acessa `gmhybridclub.netlify.app` por curl (proxy). Firecrawl resolveu a leitura.
+
+---
+
+## 2. Conceito e direção de arte (proposta — aprovação na Fase 2)
+
+### 2.1 Ideia central
+**"Um atleta, duas velocidades."** O site inteiro é construído sobre a tensão entre **peso** (força: denso, pesado, parado) e **velocidade** (corrida: leve, inclinado, em movimento), que se fundem em uma coisa só: o híbrido.
+
+Tradução visual:
+- Tipografia com eixo variável: **FORTE** em peso máximo e condensado; **RÁPIDO** em itálico/oblíquo, largo, com rastro de movimento. No scroll, as duas viram uma palavra só.
+- A foto de **bíceps** representa o lado força; a foto **de perfil correndo** representa o lado velocidade.
+- Um elemento gráfico próprio: **a raia** (linhas de pista de atletismo) que corre pelo site como divisor, barra de progresso de scroll e marcador de seção, no lugar de cards e bordas genéricas.
+
+### 2.2 Momento de assinatura: "O Split"
+Hero com a tela **dividida na diagonal** (ângulo de inclinação de um corredor). Esquerda: atleta recortado na pose de bíceps, "FORTE" pesado e imóvel. Direita: atleta de perfil, "RÁPIDO" inclinado com motion blur horizontal.
+No scroll (pin, scrub), a diagonal se fecha, as duas fotos se sobrepõem em camadas com parallax de velocidades diferentes, as palavras colidem e se fundem em **HYBRID**; a logo GM se desenha por cima (stroke → fill). É o trecho que alguém gravaria a tela para mostrar.
+
+### 2.3 Ritmo (impacto ↔ calma)
+1. **Impacto:** Hero "O Split" (pin + scrub)
+2. Calma: manifesto em texto ("Não é só treinar.") com revelação palavra a palavra no scroll
+3. **Impacto:** "Um treino. Dois mundos." como **pin horizontal** de 3 painéis em tela cheia (Força → Performance → Individual) correndo como raias de pista
+4. Calma: "Como funciona" (etapas com foto sticky)
+5. Calma: "Para quem é" (lista editorial assimétrica)
+6. **Impacto médio:** depoimentos em marquee tipográfico grande, com pausa no hover
+7. Calma: sobre o treinador
+8. **Impacto final:** CTA invertido (fundo claro), "Forte e rápido." em escala gigante, botão WhatsApp magnético
+
+### 2.4 Paleta (evolução da atual)
+| Papel | Proposta | Origem |
+|---|---|---|
+| Fundo dominante | `#0A0A09` (preto quente) | `#080808` atual com temperatura |
+| Superfície | `#141412` | `#111` atual |
+| Texto | `#EDEBE6` (off-white quente) | `#F5F5F5` atual |
+| Muted | `#8C8A84` | `#888`/`#A5A5A5` atual |
+| Linha/raia | `#2A2926` | `#252525` atual |
+| Seção invertida | `#EDEBE6` com texto `#0A0A09` | CTA atual |
+| Acento (parcimônia) | **Opção A:** nenhum (P&B puro, fiel à logo). **Opção B:** laranja-pista `#FF4A1C` (cor de pista de atletismo), só na raia, no cursor e no estado de foco | `[DECISÃO do Miguel]` |
+
+### 2.5 Tipografia
+- Display com eixo de largura/peso para o efeito FORTE↔RÁPIDO. Candidatas: **Unbounded**, **Anybody** (eixo `wdth` 50–150 + itálico), **Big Shoulders Display**. Favorita: **Anybody** (o eixo de largura sozinho conta a história "condensado/pesado → largo/veloz").
+- Texto: **Inter Tight** ou **Geist** (só corpo, nunca título).
+- Mono para numeração de seção e dados ("01 / FORÇA"): **JetBrains Mono** ou **Geist Mono**. Mantém o código "01 / FORÇA" do site atual.
+- Fontes self-hosted, subset latin, `font-display: swap`.
+
+### 2.6 Três direções para a Fase 2 (página local de comparação)
+| | A — Matéria viva | B — Narrativa por scroll | C — Tipografia como imagem |
+|---|---|---|---|
+| Ideia | Fundo WebGL de "asfalto/pista" com shader de linhas que acelera com o scroll | "O Split" completo: pin, diagonal, fusão das fotos | Fotos dentro das letras de FORTE / RÁPIDO (máscara), escala gigante, cursor deforma o eixo `wdth` |
+| Peso técnico | Alto (shader + fallback mobile) | Médio | Baixo/médio |
+| Dependência de fotos | Baixa | Alta (recorte bom) | Média |
+| Favorita | | **Sim**, com elementos de C no manifesto | |
+
+Cada direção: hero + seção "Um treino. Dois mundos.", com as fotos reais, GIF/vídeo curto, screenshots desktop e mobile, notas da rubrica. **Parar para aprovação.**
+
+---
+
+## 3. Arquitetura de conteúdo (sem preços)
+
+| # | Seção | Conteúdo | Fonte |
+|---|---|---|---|
+| — | Header | Logo GM (SVG), âncoras: Método · Como funciona · Alunos · Sobre · botão "Começar" (WhatsApp) | Atual |
+| 1 | Hero "O Split" | Kicker "Musculação × Corrida", H1 "Forte e rápido.", subtítulo atual, CTAs "Falar no WhatsApp" + "Conhecer o método" | Atual |
+| 2 | Manifesto | "Não é só treinar. É aprender a treinar melhor…" | Atual |
+| 3 | Método | "Um treino. Dois mundos." 01 Força / 02 Performance / 03 Individual | Atual |
+| 4 | Como funciona | Etapas: conversa inicial → plano individual musculação + corrida → acompanhamento online → ajustes durante o ciclo. Ciclos mensal ou trimestral, **sem valores** | Atual + `[CONFIRMAR etapas reais e se usa app]` |
+| 5 | Para quem é | Quem corre e quer ficar forte; quem treina musculação e quer correr melhor; quem tem pouco tempo e precisa encaixar os dois | Derivado do texto atual `[CONFIRMAR com o cliente]` |
+| 6 | Alunos | 3 depoimentos reais (Ariela Mel, Gabriel M, Thalita C). Antes/depois só se houver material autorizado | Atual + `[CONFIRMAR]` |
+| 7 | Sobre o treinador | Nome, foto, história, formação/CREF, provas que já correu | **Tudo `[CONFIRMAR]`** |
+| 8 | CTA final | "Pronto para ficar forte e correr rápido?" + WhatsApp | Atual |
+| — | Footer | Logo, "Forte e rápido.", Instagram `[CONFIRMAR]`, WhatsApp, © 2026 | Atual |
+
+Regras: nada inventado (números de alunos, km, anos de experiência viram `[CONFIRMAR]` visível); nenhum R$ no site; copy curta, tom direto e de treinador ("fala comigo").
+
+---
+
+## 4. Partitura de movimento (rascunho — fechar na Fase 5)
+
+| Seção | Gatilho | O que se move | Duração / easing | Função |
+|---|---|---|---|---|
+| Intro | Load | Logo GM desenha (stroke → fill), raia corre da esquerda para a direita, H1 entra por linha em máscara | ≤ 2,2 s, `expo.out`, stagger 60 ms | Marca + abrir o palco, sem bloquear scroll |
+| Hero | Scroll scrub (pin ~150vh) | Diagonal fecha, fotos em parallax com velocidades diferentes, FORTE/RÁPIDO colidem → HYBRID (eixo `wdth`/`wght` animado) | Scrub 1 | **Momento de assinatura** |
+| Manifesto | Scroll scrub | Palavras acendem de muted → texto | Scrub | Ritmo de leitura |
+| Método | Pin horizontal | 3 painéis atravessam como raias; número gigante "01/02/03" em parallax | Scrub | Mostrar sequência |
+| Como funciona | Entrar na viewport | Foto sticky troca com clip-path; etapa ativa realça | 600 ms `power3.out` | Guiar o olhar |
+| Alunos | Ambiente | Marquee de citações; pausa no hover | Linear só no marquee contínuo | Prova social |
+| CTA | Entrar na viewport | Fundo inverte (preto → off-white) por clip circular a partir do botão; botão magnético (Motion, mola) | 800 ms `expo.out` | Fechamento |
+| Global | Scroll | Barra de progresso em forma de raia no topo | — | Orientação |
+
+Regras: só `transform`/`opacity` (exceto eixo de fonte, testado em fps); `prefers-reduced-motion` desliga pins e scrubs e mostra o estado final; GSAP e Motion nunca na mesma propriedade; Lenis opcional.
+
+---
+
+## 5. Fases e entregáveis
+
+| Fase | O quê | Para? |
+|---|---|---|
+| 0 Preparar | Instalar o conjunto de skills (taste-skill, animation-vocabulary, review-animations, web-design-guidelines, agent-browser, impeccable), `/impeccable init`, Playwright para screenshot/vídeo | — |
+| 1 Discovery | **Receber logo + fotos**, tratar (recorte, gradação P&B), abrir 2–4 referências de alto nível com navegador e anotar técnicas | — |
+| 2 Conceito | Página local com as 3 direções (A/B/C) + rubrica + GIFs | **Parar: Miguel escolhe** |
+| 3 Fundação | Vite + React 19 + TS + Tailwind 4, tokens (cores, `clamp()`, easing), fontes locais, pipeline `sharp`, header/footer | — |
+| 4 Seções | Construir as 8 seções com conteúdo em `src/data/` | — |
+| 5 Movimento | Partitura final + implementação GSAP/Motion | — |
+| 6 Crítica | ≥ 2 ciclos: screenshots 1440/1280/768/390/360 + gravação, rubrica, `/impeccable polish`, review-animations, web-design-guidelines, Lighthouse mobile (Perf 90+, A11y 95+, LCP ≤ 2,5 s, CLS ≤ 0,1, INP ≤ 200 ms) | **Parar: aprovação** |
+| Entrega | Deploy Netlify (só quando o Miguel pedir), SEO (title, OG image, JSON-LD `Person`/`LocalBusiness`), domínio | — |
+
+---
+
+## 6. Pendências (dependem do Miguel/cliente)
+
+- [ ] **Arquivo da logo** (SVG ideal)
+- [ ] **2 fotos originais** (bíceps outdoor + corrida de perfil)
+- [ ] Fotos extras (ou @ do Instagram para `find-photos-instagram`)
+- [ ] Confirmar modo: site oficial (substitui o atual) ou pitch
+- [ ] Acento de cor: P&B puro ou laranja-pista
+- [ ] Nome completo do treinador, formação/CREF, história curta
+- [ ] Instagram e outras redes
+- [ ] Etapas reais do acompanhamento (usa app? avaliação inicial? frequência de ajustes?)
+- [ ] Fotos de antes/depois de alunos com autorização (opcional)
+- [ ] Domínio
+
+## 7. Notas da rubrica
+_(preencher a partir da Fase 2)_
