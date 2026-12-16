@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="pt-BR" data-cor="pb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direção B — O Split · GM Hybrid Club (protótipo)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* ================= HERO: O SPLIT ================= */
+.split { position: relative; }
+.stage { position: relative; height: 100svh; overflow: hidden; background: var(--bg); }
+
+/* camada de baixo: o híbrido (revelado quando as metades se abrem) */
+.fused { position: absolute; inset: 0; display: grid; place-items: center; }
+.fused::before { /* luz de recorte atrás das figuras */
+  content: ""; position: absolute; left: 50%; top: 58%; width: 70vmin; height: 70vmin; translate: -50% -50%;
+  background: radial-gradient(closest-side, #2d2c28, transparent 72%); }
+.fused__word {
+  position: absolute; left: 0; right: 0; top: 50%; translate: 0 -54%; text-align: center;
+  font-family: var(--f-display); font-weight: 900; font-stretch: 50%; text-transform: uppercase;
+  font-size: clamp(80px, 17vw, 300px); line-height: .8; letter-spacing: -0.02em;
+  color: transparent; -webkit-text-stroke: 1.5px var(--ink); white-space: nowrap; }
+.fused__figs { position: absolute; bottom: 0; left: 50%; translate: -50% 0; height: 78svh; display: flex; align-items: flex-end; }
+.fused__figs img { height: 100%; width: auto; }
+.fused__figs img + img { margin-left: -16vh; }
+.fused__logo { position: absolute; top: 12svh; left: 50%; translate: -50% 0; width: clamp(120px, 14vw, 210px); color: var(--ink); }
+.fused__logo svg { width: 100%; height: auto; overflow: visible; }
+.fused__logo path { fill: currentColor; stroke: currentColor; stroke-width: 1.4; }
+.fused__tag { position: absolute; bottom: 4.5svh; left: 0; right: 0; text-align: center; color: var(--muted); }
+
+/* as duas metades */
+.pane { position: absolute; inset: 0; will-change: transform; }
+.pane--l { background: var(--ink); color: var(--ink-dark); clip-path: polygon(0 0, 57% 0, 43% 100%, 0 100%); z-index: 2; }
+.pane--r { background: #22211e; clip-path: polygon(57% 0, 100% 0, 100% 100%, 43% 100%); z-index: 2; overflow: hidden; }
+.pane--r .streaks { /* rastro de velocidade: linhas horizontais em loop */
+  position: absolute; inset: 0 -20% 0 0;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 22px, rgba(237,235,230,.06) 22px 23px),
+    linear-gradient(90deg, #1b1a17 0%, #2a2925 60%, #1b1a17 100%);
+  animation: streak 1.6s linear infinite; }
+@keyframes streak { to { transform: translateX(-20%); } }
+.pane--r::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,9,.0) 55%, rgba(10,10,9,.55)); }
+
+.fig { position: absolute; bottom: 0; height: 90svh; width: auto; z-index: 2; pointer-events: none; }
+.fig--forca { left: 36%; translate: -50% 0; }
+.fig--corrida { left: 71%; translate: -50% 0; height: 84svh; filter: drop-shadow(0 0 40px rgba(237,235,230,.08)); }
+
+.word { position: absolute; z-index: 1; font-family: var(--f-display); text-transform: uppercase; line-height: .78; white-space: nowrap; will-change: transform; }
+.word--forte { left: var(--pad); top: 13svh; font-weight: 900; font-stretch: 50%; font-size: clamp(110px, 19.5vw, 330px); letter-spacing: -0.01em; }
+.word--rapido { right: var(--pad); bottom: 9svh; font-style: italic; font-weight: 800; font-stretch: 130%; font-size: clamp(64px, 8.6vw, 160px); color: var(--ink); letter-spacing: -0.03em; }
+.word--rapido::before { /* rastro do itálico */
+  content: attr(data-txt); position: absolute; inset: 0; color: transparent; -webkit-text-stroke: 1px rgba(237,235,230,.35);
+  transform: translateX(-0.18em); z-index: -1; }
+html[data-cor="laranja"] .word--rapido::before { -webkit-text-stroke-color: var(--accent); }
+.amp { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 3; font-family: var(--f-display); font-weight: 300; font-stretch: 100%;
+  font-size: clamp(36px, 4vw, 64px); color: var(--ink-dark); mix-blend-mode: difference; filter: invert(1); }
+
+/* costura diagonal: a raia */
+.seam { position: absolute; inset: 0; z-index: 3; pointer-events: none; width: 100%; height: 100%; }
+.seam line { stroke: var(--seam); stroke-width: 6; }
+html:not([data-cor="laranja"]) .seam line { stroke: rgba(10,10,9,0); }
+
+.hero-copy { position: absolute; z-index: 4; left: var(--pad); bottom: 7svh; max-width: 300px; color: var(--ink-dark); }
+.hero-copy .mono { color: #4d4c47; display: block; margin-bottom: 14px; }
+.hero-copy p { font-size: 15px; line-height: 1.5; margin-bottom: 20px; color: #2b2a27; }
+.hero-copy .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-copy .btn--primary { --b-bg: var(--ink-dark); --b-fg: var(--ink); }
+html[data-cor="laranja"] .hero-copy .btn--primary { --b-bg: var(--accent); --b-fg: var(--ink-dark); }
+.hero-copy .btn--ghost { color: var(--ink-dark); }
+.hero-copy .btn--ghost:hover { --b-bg: var(--ink-dark); --b-fg: var(--ink); border-color: var(--ink-dark); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.progress { position: absolute; z-index: 5; right: var(--pad); top: 50%; translate: 0 -50%; width: 2px; height: 120px; background: rgba(237,235,230,.15); }
+.progress i { position: absolute; inset: 0; background: var(--accent); transform-origin: top; transform: scaleY(0); }
+
+/* ----- mobile: a costura vira quase horizontal ----- */
+@media (max-width: 820px) {
+  .pane--l { clip-path: polygon(0 0, 100% 0, 100% 46%, 0 58%); }
+  .pane--r { clip-path: polygon(0 58%, 100% 46%, 100% 100%, 0 100%); }
+  .fig--forca { left: 66%; height: 56svh; bottom: auto; top: 4svh; }
+  .fig--corrida { left: 64%; height: 46svh; }
+  .word--forte { top: 12svh; font-size: 27vw; }
+  .word--rapido { right: auto; left: var(--pad); bottom: 30svh; font-size: 17vw; }
+  .amp { top: 53%; left: 18%; }
+  .hero-copy { color: var(--ink); max-width: none; right: var(--pad); bottom: 78px; }
+  .hero-copy .mono, .hero-copy p { display: none; }
+  .hero-copy .btns { display: grid; grid-template-columns: 1fr; }
+  .hero-copy .btn { justify-content: center; padding: 0 10px; }
+  .hero-copy .btn--primary { --b-bg: var(--ink); --b-fg: var(--ink-dark); }
+  .hero-copy .btn--ghost { color: var(--ink); }
+  .seam line { display: none; }
+  .progress { display: none; }
+  .fused__figs { height: 58svh; }
+  .fused__figs img + img { margin-left: -12vh; }
+}
+
+/* ================= UM TREINO. DOIS MUNDOS. (pin horizontal) ================= */
+.mundos { position: relative; background: var(--bg); overflow: hidden; }
+.track { display: flex; width: 400vw; height: 100svh; }
+.panel { position: relative; width: 100vw; height: 100svh; flex: none; padding: 120px var(--pad) 140px; display: grid; }
+.panel--intro { align-content: center; }
+.panel--intro h2 { font-family: var(--f-display); font-weight: 900; font-stretch: 55%; text-transform: uppercase; font-size: clamp(64px, 13vw, 230px); line-height: .82; }
+.panel--intro h2 em { font-style: italic; font-stretch: 130%; font-weight: 700; display: block; }
+html[data-cor="laranja"] .panel--intro h2 em { color: var(--accent); }
+.panel--intro p { max-width: 40ch; color: #b9b7b0; font-size: 19px; margin-top: 36px; margin-left: auto; }
+.panel--w { grid-template-columns: 1fr 1fr; gap: 6vw; align-items: center; }
+.panel .num { position: absolute; top: 4svh; font-family: var(--f-display); font-weight: 900; font-stretch: 50%; font-size: 52svh; line-height: .8;
+  color: transparent; -webkit-text-stroke: 1px #35342f; z-index: 0; pointer-events: none; }
+.panel--w:nth-child(even) .num { right: var(--pad); }
+.panel--w:nth-child(odd) .num { left: 38vw; }
+.frame { position: relative; z-index: 1; height: 68svh; overflow: hidden; background: var(--surface); }
+.frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-out); }
+.frame:hover img { transform: scale(1.03); }
+.txt { position: relative; z-index: 1; max-width: 46ch; }
+.txt .mono { color: var(--muted); }
+html[data-cor="laranja"] .txt .mono { color: var(--accent); }
+.txt h3 { font-family: var(--f-display); font-weight: 800; font-size: clamp(44px, 5.4vw, 92px); line-height: .9; text-transform: uppercase; margin: 18px 0 22px; }
+.txt h3.ital { font-style: italic; font-stretch: 125%; }
+.txt h3.cond { font-stretch: 55%; font-weight: 900; }
+.txt p { color: #b9b7b0; font-size: 18px; }
+.inc { list-style: none; padding: 0; margin: 28px 0 0; border-top: 1px solid var(--line); }
+.inc li { padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; gap: 14px; align-items: baseline; }
+.inc li::before { content: ""; width: 14px; height: 2px; background: var(--accent); translate: 0 -4px; flex: none; }
+.polaroid { justify-self: center; width: min(300px, 70%); background: var(--ink); padding: 10px 10px 44px; position: relative; z-index: 1; }
+.polaroid img { width: 100%; aspect-ratio: 437/588; object-fit: cover; }
+.polaroid .mono { position: absolute; left: 12px; bottom: 14px; color: var(--ink-dark); font-size: 11px; }
+
+/* raias da pista no rodapé da seção */
+.lanes { position: absolute; left: 0; right: 0; bottom: 48px; height: 66px; pointer-events: none; z-index: 2; }
+.lanes span { position: absolute; left: 0; right: 0; height: 1px; background: #2f2e2a; }
+.lanes span:nth-child(1) { top: 0; } .lanes span:nth-child(2) { top: 33px; } .lanes span:nth-child(3) { top: 66px; }
+.lanes b { position: absolute; top: 33px; left: var(--pad); width: 12px; height: 12px; border-radius: 50%; background: var(--accent); translate: -50% -50%; }
+.lanes em { position: absolute; top: 9px; font: 500 11px var(--f-mono); color: #5d5c56; font-style: normal; letter-spacing: .14em; }
+
+@media (max-width: 820px) {
+  .track { display: block; width: auto; height: auto; }
+  .panel { width: auto; height: auto; min-height: 100svh; padding: 96px var(--pad); }
+  .panel--w { grid-template-columns: 1fr; gap: 28px; align-content: center; }
+  .panel--w .frame { order: -1; height: 52svh; }
+  .panel .num { font-size: 34svh; }
+  .panel--intro h2 { font-size: 15vw; }
+  .panel--intro h2 em { font-stretch: 110%; }
+  .lanes { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .pane--r .streaks { animation: none; } }
+</style>
+</head>
+<body data-direcao="b">
+<!-- Direção B — Narrativa por scroll. Assinatura: "O Split" (costura diagonal que se abre e revela o híbrido). -->
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="nav nav--blend">
+  <a class="nav__logo" href="#topo" data-logo aria-label="GM Hybrid Club, início"></a>
+  <nav class="nav__links" aria-label="Seções">
+    <a href="#metodo">Método</a><a href="#metodo">Como funciona</a><a href="#contato">Alunos</a><a href="#contato">Sobre</a>
+  </nav>
+  <a class="btn btn--small btn--ghost" href="https://wa.me/message/OOP23MHMHNQLD1" target="_blank" rel="noopener">Começar</a>
+</header>
+
+<main id="conteudo">
+  <section class="split" id="topo" aria-label="Forte e rápido">
+    <div class="stage">
+      <div class="fused" aria-hidden="true">
+        <div class="fused__word">Hybrid</div>
+        <div class="fused__figs">
+          <img src="../../public/photos/web/forca-biceps-outdoor-recorte-bw.webp" alt="">
+          <img src="../../public/photos/web/corrida-perfil-recorte-bw.webp" alt="">
+        </div>
+        <div class="fused__logo" data-logo></div>
+        <div class="fused__tag mono">Um atleta. Duas velocidades.</div>
+      </div>
+
+      <div class="pane pane--l">
+        <span class="word word--forte" aria-hidden="true">Forte</span>
+        <img class="fig fig--forca" src="../../public/photos/web/forca-biceps-outdoor-recorte-bw.webp" alt="Treinador do GM Hybrid Club fazendo pose de duplo bíceps ao ar livre">
+      </div>
+      <div class="pane pane--r">
+        <div class="streaks" aria-hidden="true"></div>
+        <span class="word word--rapido" data-txt="Rápido." aria-hidden="true">Rápido.</span>
+        <img class="fig fig--corrida" src="../../public/photos/web/corrida-perfil-recorte-bw.webp" alt="Treinador correndo de perfil">
+      </div>
+      <span class="amp" aria-hidden="true">&amp;</span>
+      <svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="57" y1="0" x2="43" y2="100" vector-effect="non-scaling-stroke"/></svg>
+
+      <div class="hero-copy">
+        <h1 class="sr">Forte e rápido. Consultoria online de musculação e corrida.</h1>
+        <span class="mono">Consultoria online · Musculação × Corrida</span>
+        <p>Treino híbrido para quem não quer escolher entre construir um físico forte e correr cada vez melhor.</p>
+        <div class="btns">
+          <a class="btn btn--primary" href="https://wa.me/message/OOP23MHMHNQLD1" target="_blank" rel="noopener">Falar no WhatsApp <span class="arr">→</span></a>
+          <a class="btn btn--ghost" href="#metodo">Ver o método</a>
+        </div>
+      </div>
+      <div class="progress" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <section class="mundos" id="metodo" aria-labelledby="mundos-h">
+    <div class="track">
+      <div class="panel panel--intro">
+        <h2 id="mundos-h">Um treino. <em>Dois mundos.</em></h2>
+        <p>O GM Hybrid Club combina musculação e corrida de forma estratégica, respeitando sua rotina, seu nível e seu objetivo.</p>
+      </div>
+      <article class="panel panel--w">
+        <span class="num" aria-hidden="true">01</span>
+        <div class="frame"><img src="../../public/photos/web/forca-biceps-outdoor-bw.webp" alt="Pose de duplo bíceps durante treino ao ar livre" loading="lazy"></div>
+        <div class="txt">
+          <span class="mono">01 / Força</span>
+          <h3 class="cond">Musculação</h3>
+          <p>Estratégia para ganhar ou preservar massa muscular, desenvolver força e construir um físico atlético.</p>
+        </div>
+      </article>
+      <article class="panel panel--w">
+        <span class="num" aria-hidden="true">02</span>
+        <div class="txt">
+          <span class="mono">02 / Performance</span>
+          <h3 class="ital">Corrida</h3>
+          <p>Treinos estruturados para melhorar ritmo, resistência e eficiência sem deixar a musculação de lado.</p>
+        </div>
+        <div class="frame"><img src="../../public/photos/web/corrida-perfil-bw.webp" alt="Corrida de perfil em uma avenida arborizada" loading="lazy"></div>
+      </article>
+      <article class="panel panel--w">
+        <span class="num" aria-hidden="true">03</span>
+        <figure class="polaroid" style="margin:0"><img src="../../public/photos/web/academia-espelho-bw.webp" alt="Selfie no espelho da academia" loading="lazy"><span class="mono">Bastidores</span></figure>
+        <div class="txt">
+          <span class="mono">03 / Individual</span>
+          <h3>Seu plano</h3>
+          <p>Uma programação pensada para encaixar treino, recuperação e rotina em uma única estratégia.</p>
+          <ul class="inc">
+            <li>Treino personalizado</li><li>Musculação + corrida</li><li>Ajustes durante o ciclo</li><li>Acompanhamento online</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+    <div class="lanes" aria-hidden="true"><span></span><span></span><span></span><b></b><em style="right:var(--pad)">Raia 01 · Força — Raia 02 · Performance — Raia 03 · Individual</em></div>
+  </section>
+
+  <section class="close" id="contato" aria-labelledby="close-h">
+    <span class="mono">GM Hybrid Club</span>
+    <h2 id="close-h">Pronto para ficar forte <em>e correr rápido?</em></h2>
+    <p>Fale comigo e descubra qual estratégia faz mais sentido para o seu objetivo.</p>
+    <div><a class="btn btn--primary" href="https://wa.me/message/OOP23MHMHNQLD1" target="_blank" rel="noopener">Falar no WhatsApp <span class="arr">→</span></a></div>
+  </section>
+</main>
+<footer class="foot"><span>© 2026 GM Hybrid Club</span><span>Forte e rápido.</span></footer>
+
+<script src="shared.js"></script>
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<script src="node_modules/gsap/dist/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const R = GM.reduced;
+
+// Entrada (load): metades deslizam para o lugar, palavras sobem em máscara, ~1,6 s
+if (!R) {
+  const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
+  intro.from(".pane--l", { xPercent: -8, duration: 1.4 }, 0)
+       .from(".pane--r", { xPercent: 8, duration: 1.4 }, 0)
+       .from(".word--forte", { yPercent: 40, opacity: 0, duration: 1.1 }, 0.1)
+       .from(".word--rapido", { xPercent: 18, opacity: 0, skewX: -12, duration: 1.1 }, 0.2)
+       .from(".fig", { yPercent: 6, opacity: 0, duration: 1.2, stagger: 0.08 }, 0.15)
+       .from(".hero-copy > *:not(h1)", { y: 18, opacity: 0, duration: 0.8, stagger: 0.06 }, 0.5)
+       .from(".amp", { scale: 0.6, opacity: 0, duration: 0.6 }, 0.6);
+}
+
+GM.logoReady.then(() => {
+  const path = document.querySelector(".fused__logo path");
+  const len = path.getTotalLength();
+  gsap.set(path, { strokeDasharray: len, strokeDashoffset: len, fillOpacity: 0 });
+  if (R) { gsap.set(path, { strokeDashoffset: 0, fillOpacity: 1 }); return; }
+
+  const mm = gsap.matchMedia();
+  mm.add({ desk: "(min-width: 821px)", mob: "(max-width: 820px)" }, (ctx) => {
+    const { desk } = ctx.conditions;
+    // ---------- Assinatura: O Split (pin + scrub) ----------
+    const tl = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: { trigger: ".split", start: "top top", end: "+=200%", pin: ".stage", scrub: 0.6 }
+    });
+    tl.to(".progress i", { scaleY: 1, duration: 1 }, 0)
+      .to(".hero-copy, .amp", { opacity: 0, y: -24, duration: 0.15 }, 0)
+      .to(".word--forte", { x: desk ? "-7vw" : 0, y: desk ? 0 : "-6svh", duration: 0.3 }, 0)
+      .to(".word--rapido", { x: desk ? "7vw" : 0, y: desk ? 0 : "6svh", duration: 0.3 }, 0)
+      .to(".fig", { scale: 1.05, transformOrigin: "50% 100%", duration: 0.3 }, 0)
+      // as metades se abrem como portas
+      .to(".pane--l", desk ? { x: "-62vw", duration: 0.38, ease: "power2.in" } : { y: "-62svh", duration: 0.38, ease: "power2.in" }, 0.28)
+      .to(".pane--r", desk ? { x: "62vw", duration: 0.38, ease: "power2.in" } : { y: "52svh", duration: 0.38, ease: "power2.in" }, 0.28)
+      .to(".seam", { opacity: 0, duration: 0.1 }, 0.28)
+      // o híbrido aparece
+      .fromTo(".fused__figs", { scale: 0.86, opacity: 0, transformOrigin: "50% 100%" }, { scale: 1, opacity: 1, duration: 0.3, ease: "power2.out" }, 0.48)
+      .fromTo(".fused__word", { fontStretch: "50%", letterSpacing: "-0.02em", opacity: 0 }, { fontStretch: "100%", letterSpacing: "0em", opacity: 1, duration: 0.42, ease: "power1.out" }, 0.45)
+      .to(path, { strokeDashoffset: 0, duration: 0.2 }, 0.72)
+      .to(path, { fillOpacity: 1, duration: 0.08 }, 0.9)
+      .fromTo(".fused__tag", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.1 }, 0.9);
+
+    // ---------- Um treino. Dois mundos. (pin horizontal só no desktop) ----------
+    if (desk) {
+      const track = document.querySelector(".track");
+      const move = gsap.to(track, {
+        x: () => -(track.scrollWidth - innerWidth), ease: "none",
+        scrollTrigger: { trigger: ".mundos", start: "top top", end: () => "+=" + (track.scrollWidth - innerWidth), pin: true, scrub: 0.5, invalidateOnRefresh: true }
+      });
+      gsap.to(".lanes b", { left: () => innerWidth - parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pad")) * 1 - 0, ease: "none",
+        scrollTrigger: { trigger: ".mundos", start: "top top", end: () => "+=" + (track.scrollWidth - innerWidth), scrub: 0.5, invalidateOnRefresh: true } });
+      gsap.utils.toArray(".panel--w").forEach((p) => {
+        gsap.fromTo(p.querySelector(".frame"), { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", ease: "expo.out", duration: 1,
+          scrollTrigger: { trigger: p, containerAnimation: move, start: "left 75%", toggleActions: "play none none reverse" } });
+        gsap.fromTo(p.querySelector(".num"), { xPercent: 30 }, { xPercent: -30, ease: "none",
+          scrollTrigger: { trigger: p, containerAnimation: move, start: "left right", end: "right left", scrub: true } });
+      });
+    }
+  });
+  addEventListener("load", () => ScrollTrigger.refresh());
+});
+</script>
+</body>
+</html>

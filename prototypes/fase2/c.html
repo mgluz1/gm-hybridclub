@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR" data-cor="pb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direção C — Letra e Músculo · GM Hybrid Club (protótipo)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* ================= HERO: LETRA E MÚSCULO ================= */
+.type-hero { position: relative; min-height: 100svh; background: var(--ink); color: var(--ink-dark);
+  padding: 104px var(--pad) 36px; display: grid; grid-template-rows: 1fr auto; gap: 24px; overflow: hidden; }
+.type-hero h1 { align-self: center; font-family: var(--f-display); text-transform: uppercase; line-height: .8; font-weight: 900; }
+.t { display: block; width: max-content; padding-top: .16em; margin-top: -.16em; color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-repeat: no-repeat; background-size: cover; will-change: font-stretch; }
+.t1 { font-stretch: var(--s1, 82%); background-image: url(../../public/photos/web/forca-biceps-outdoor-bw.webp); background-position: 50% var(--py1, 30%); }
+.t2 { font-stretch: var(--s2, 128%); font-style: italic; background-image: url(../../public/photos/web/corrida-perfil-bw.webp); background-position: 50% var(--py2, 46%); margin-top: .04em; }
+html[data-cor="laranja"] .t2 { -webkit-text-stroke: 0; }
+.t2 .e { color: var(--ink-dark); -webkit-text-fill-color: var(--ink-dark); font-style: normal; font-weight: 300; font-stretch: 100%; padding-right: .06em; }
+html[data-cor="laranja"] .t2 .e { color: var(--accent); -webkit-text-fill-color: var(--accent); }
+.type-hero__foot { display: grid; grid-template-columns: 1fr 1.2fr auto; gap: 32px; align-items: end; border-top: 1px solid #cfccc4; padding-top: 22px; }
+.type-hero__foot .mono { color: #5b5a55; }
+.type-hero__foot p { max-width: 44ch; color: #2b2a27; }
+.type-hero .btns { display: flex; gap: 8px; }
+.type-hero .btn--primary { --b-bg: var(--ink-dark); --b-fg: var(--ink); }
+html[data-cor="laranja"] .type-hero .btn--primary { --b-bg: var(--accent); --b-fg: var(--ink-dark); }
+.type-hero .btn--ghost { color: var(--ink-dark); }
+.type-hero .btn--ghost:hover { --b-bg: var(--ink-dark); --b-fg: var(--ink); border-color: var(--ink-dark); }
+.hint { position: absolute; right: var(--pad); top: 108px; color: #77756f; }
+@media (max-width: 820px) {
+  .type-hero { padding-bottom: 86px; }
+  .type-hero h1 { align-self: end; margin-bottom: 4svh; }
+  .type-hero__foot { grid-template-columns: 1fr; gap: 14px; }
+  .type-hero__foot .mono, .hint { display: none; }
+  .type-hero .btns { display: grid; }
+  .type-hero .btn { justify-content: center; }
+}
+
+/* ================= UM TREINO. DOIS MUNDOS. (número fixo que troca) ================= */
+.dois { display: grid; grid-template-columns: 5fr 7fr; gap: 6vw; padding: 0 var(--pad); }
+.dois__side { position: sticky; top: 0; height: 100svh; display: grid; align-content: space-between; padding: 120px 0 64px; }
+.dois__side h2 { font-family: var(--f-display); font-weight: 900; font-stretch: 58%; text-transform: uppercase; font-size: clamp(48px, 6vw, 104px); line-height: .86; }
+.dois__side h2 em { font-style: italic; font-stretch: 125%; font-weight: 700; display: block; }
+html[data-cor="laranja"] .dois__side h2 em { color: var(--accent); }
+.dois__side p { color: #b9b7b0; max-width: 36ch; margin-top: 22px; }
+.counter { height: 0.86em; overflow: hidden; font-family: var(--f-display); font-weight: 900; font-stretch: 50%; font-size: clamp(140px, 22vw, 380px); line-height: .8; }
+.counter__col { display: block; will-change: transform; }
+.counter__col span { display: block; height: 0.86em; line-height: .86; }
+html[data-cor="laranja"] .counter { color: var(--accent); }
+.dois__list { padding: 120px 0 80px; }
+.bloco { min-height: 92svh; display: grid; align-content: center; gap: 22px; }
+.bloco .frame { height: 56svh; overflow: hidden; background: var(--surface); }
+.bloco .frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-out); }
+.bloco .frame:hover img { transform: scale(1.03); }
+.bloco .frame--small { width: min(320px, 60%); height: auto; aspect-ratio: 437/588; }
+.bloco .mono { color: var(--muted); }
+.bloco h3 { font-family: var(--f-display); text-transform: uppercase; font-size: clamp(42px, 5vw, 86px); line-height: .9; }
+.bloco:nth-child(1) h3 { font-stretch: 55%; font-weight: 900; }
+.bloco:nth-child(2) h3 { font-stretch: 125%; font-style: italic; font-weight: 800; }
+.bloco:nth-child(3) h3 { font-stretch: 85%; font-weight: 800; }
+.bloco p { color: #b9b7b0; max-width: 48ch; font-size: 18px; }
+@media (max-width: 820px) {
+  .dois { grid-template-columns: 1fr; }
+  .dois__side { position: relative; height: auto; padding: 96px 0 0; }
+  .counter { display: none; }
+  .dois__list { padding-top: 40px; }
+  .bloco { min-height: auto; padding: 40px 0; }
+}
+</style>
+</head>
+<body data-direcao="c">
+<!-- Direção C — Tipografia como imagem. Assinatura: "Letra e Músculo" (fotos dentro das letras; o cursor estica FORTE e RÁPIDO). -->
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="nav nav--blend">
+  <a class="nav__logo" href="#topo" data-logo aria-label="GM Hybrid Club, início"></a>
+  <nav class="nav__links" aria-label="Seções">
+    <a href="#metodo">Método</a><a href="#metodo">Como funciona</a><a href="#contato">Alunos</a><a href="#contato">Sobre</a>
+  </nav>
+  <a class="btn btn--small btn--ghost" href="https://wa.me/message/OOP23MHMHNQLD1" target="_blank" rel="noopener">Começar</a>
+</header>
+
+<main id="conteudo">
+  <section class="type-hero" id="topo">
+    <h1 aria-label="Forte e rápido."><span class="t t1">Forte</span><span class="t t2"><span class="e">e</span>rápido.</span></h1>
+    <span class="hint mono" aria-hidden="true">← mova o cursor →</span>
+    <div class="type-hero__foot">
+      <span class="mono">Consultoria online<br>Musculação × Corrida</span>
+      <p>Treino híbrido para quem não quer escolher entre construir um físico forte e correr cada vez melhor.</p>
+      <div class="btns">
+        <a class="btn btn--primary" href="https://wa.me/message/OOP23MHMHNQLD1" target="_blank" rel="noopener">Falar no WhatsApp <span class="arr">→</span></a>
+        <a class="btn btn--ghost" href="#metodo">Ver o método</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="dois" id="metodo" aria-labelledby="dois-h">
+    <div class="dois__side">
+      <div>
+        <h2 id="dois-h">Um treino. <em>Dois mundos.</em></h2>
+        <p>O GM Hybrid Club combina musculação e corrida de forma estratégica, respeitando sua rotina, seu nível e seu objetivo.</p>
+      </div>
+      <div class="counter" aria-hidden="true"><span class="counter__col"><span>01</span><span>02</span><span>03</span></span></div>
+    </div>
+    <div class="dois__list">
+      <article class="bloco">
+        <div class="frame"><img src="../../public/photos/web/forca-biceps-outdoor-bw.webp" alt="Pose de duplo bíceps durante treino ao ar livre" loading="lazy" style="object-position:50% 30%"></div>
+        <span class="mono">01 / Força</span><h3>Musculação</h3>
+        <p>Estratégia para ganhar ou preservar massa muscular, desenvolver força e construir um físico atlético.</p>
+      </article>
+      <article class="bloco">
+        <div class="frame"><img src="../../public/photos/web/corrida-perfil-bw.webp" alt="Corrida de perfil em uma avenida arborizada" loading="lazy" style="object-position:50% 45%"></div>
+        <span class="mono">02 / Performance</span><h3>Corrida</h3>
+        <p>Treinos estruturados para melhorar ritmo, resistência e eficiência sem deixar a musculação de lado.</p>
+      </article>
+      <article class="bloco">
+        <div class="frame frame--small"><img src="../../public/photos/web/academia-espelho-bw.webp" alt="Selfie no espelho da academia" loading="lazy"></div>
+        <span class="mono">03 / Individual</span><h3>Seu plano</h3>
+        <p>Uma programação pensada para encaixar treino, recuperação e rotina em uma única estratégia.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="close" id="contato" aria-labelledby="close-h">
+    <span class="mono">GM Hybrid Club</span>
+    <h2 id="close-h">Pronto para ficar forte <em>e correr rápido?</em></h2>
+    <p>Fale comigo e descubra qual estratégia faz mais sentido para o seu objetivo.</p>
+    <div><a class="btn btn--primary" href="https://wa.me/message/OOP23MHMHNQLD1" target="_blank" rel="noopener">Falar no WhatsApp <span class="arr">→</span></a></div>
+  </section>
+</main>
+<footer class="foot"><span>© 2026 GM Hybrid Club</span><span>Forte e rápido.</span></footer>
+
+<script src="shared.js"></script>
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<script src="node_modules/gsap/dist/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const R = GM.reduced;
+const h1 = document.querySelector(".type-hero h1"), t1 = h1.querySelector(".t1"), t2 = h1.querySelector(".t2");
+
+// Ajusta o tamanho para que cada palavra ocupe a largura no seu estiramento máximo.
+function fit() {
+  const w = h1.clientWidth;
+  [[t1, "90%"], [t2, "150%"]].forEach(([el, max]) => {
+    const prev = el.style.fontStretch;
+    el.style.fontSize = "100px"; el.style.fontStretch = max;
+    el.style.fontSize = (100 * w / el.scrollWidth) * 0.99 + "px";
+    el.style.fontStretch = prev;
+  });
+}
+document.fonts.ready.then(() => {
+  fit(); addEventListener("resize", fit);
+  const st = { s1: 82, s2: 128 };
+  const apply = () => { h1.style.setProperty("--s1", st.s1 + "%"); h1.style.setProperty("--s2", st.s2 + "%"); };
+  if (R) { apply(); return; }
+  // Entrada: as palavras "esticam" até o lugar
+  gsap.fromTo(st, { s1: 50, s2: 50 }, { s1: 82, s2: 128, duration: 1.6, ease: "expo.out", onUpdate: apply });
+  gsap.from(".t", { yPercent: 24, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.1 });
+  gsap.from(".type-hero__foot > *", { y: 16, opacity: 0, duration: 0.8, ease: "expo.out", stagger: 0.06, delay: 0.5 });
+  // Cursor: esquerda = mais força (FORTE largo e pesado), direita = mais velocidade (RÁPIDO largo)
+  if (matchMedia("(pointer: fine)").matches) {
+    addEventListener("pointermove", (e) => {
+      const x = e.clientX / innerWidth, y = e.clientY / innerHeight;
+      gsap.to(st, { s1: 50 + 40 * (1 - x), s2: 70 + 80 * x, duration: 0.8, ease: "power3.out", onUpdate: apply, overwrite: true });
+      gsap.to(h1, { "--py1": 20 + y * 25 + "%", "--py2": 36 + y * 25 + "%", duration: 0.8, ease: "power3.out", overwrite: "auto" });
+    });
+  } else {
+    gsap.to(st, { s1: 85, s2: 90, duration: 3, ease: "sine.inOut", yoyo: true, repeat: -1, onUpdate: apply });
+  }
+  // Contador fixo 01 → 02 → 03 conforme os blocos passam
+  const col = document.querySelector(".counter__col");
+  document.querySelectorAll(".bloco").forEach((b, i) => {
+    ScrollTrigger.create({ trigger: b, start: "top 55%", end: "bottom 55%",
+      onToggle: (self) => self.isActive && gsap.to(col, { yPercent: -100 / 3 * i, duration: 0.7, ease: "expo.out" }) });
+    gsap.fromTo(b.querySelector(".frame"), { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 1.1, ease: "expo.out",
+      scrollTrigger: { trigger: b, start: "top 75%" } });
+  });
+});
+</script>
+</body>
+</html>

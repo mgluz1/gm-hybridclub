@@ -1,7 +1,7 @@
 # GM HYBRID CLUB — Plano do site premium
 
 > Memória do projeto entre sessões. Fluxo: skill `site-premium-animado` (MGLabs).
-> **Fase atual: 1 — Discovery. Assets recebidos e tratados; falta abrir referências de alto nível. Próximo: Fase 2 (3 direções).**
+> **Fase atual: 2 — Conceito. 3 direções prontas em `prototypes/fase2/`. AGUARDANDO o Miguel escolher ou misturar.**
 > Última atualização: 16/12/2026
 
 ---
@@ -208,5 +208,29 @@ Regras: só `transform`/`opacity` (exceto eixo de fonte, testado em fps); `prefe
 - [ ] Fotos de antes/depois de alunos com autorização (opcional)
 - [ ] Domínio
 
-## 7. Notas da rubrica
-_(preencher a partir da Fase 2)_
+## 7. Fase 2 — três direções (16/12)
+
+Como ver: `cd prototypes/fase2 && npm i`, depois servir a raiz do repo (`python3 -m http.server 8765`) e abrir `http://localhost:8765/prototypes/fase2/`. A barra embaixo troca entre A, B e C e entre P&B e laranja. `?cor=laranja` força o laranja; `?limpo=1` esconde a barra.
+
+| Critério | A · A Pista | **B · O Split** | C · Letra e Músculo |
+|---|---|---|---|
+| Ideia | 3 | **4** | 4 |
+| Momento de assinatura | 3 | **4** | 3 |
+| Fidelidade à marca | 4 | **5** | 3 |
+| Tipografia e composição | 3 | **4** | 5 |
+| Qualidade do movimento | 3 | **4** | 3 |
+| Acabamento | 3 | **3** | 3 |
+| Performance e acessibilidade | 3* | **3*** | 4* |
+
+\* Não medido ainda (Lighthouse fica para a Fase 6). Console sem erros nas 4 páginas.
+
+**Recomendação:** base B. Da C, as letras com foto em uma seção calma (manifesto). Da A, a lista em raias com a foto seguindo o cursor (Como funciona / Para quem é). **Cor:** laranja-pista `#FF4A1C` com parcimônia (costura, botão principal, uma palavra de destaque por seção, progresso); a logo continua branca.
+
+O que mais limita agora:
+- Acabamento (3) nas três: no mobile a 1ª tela fica apertada; na B, o "&" solto e o trecho intermediário da abertura das portas ainda embolam um pouco.
+- Material: com 2 fotos boas, B e C repetem as mesmas imagens em cada seção.
+
+Skills: `design-taste-frontend` e `animation-vocabulary` instaladas em `.claude/skills` e lidas diretamente; ainda não carregadas como skill nesta sessão (precisa reiniciar). Conflito anotado: a taste-skill proíbe grão, shader e movimento ligado ao scroll em páginas de serviço. Prevalece a `site-premium-animado` (o movimento ligado ao scroll é o momento de assinatura), mas sigo as regras dela de legenda, bordas iguais, hover e nada inventado. Impeccable, review-animations, web-design-guidelines e agent-browser ficam para a Fase 6.
+
+## 8. Notas da rubrica (ciclos da Fase 6)
+_(preencher)_

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fase 2 — 3 direções · GM Hybrid Club</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="shared.css">
+<style>
+body { padding: 56px var(--pad) 96px; max-width: 1480px; margin: 0 auto; }
+header h1 { font-family: var(--f-display); font-stretch: 60%; font-weight: 900; text-transform: uppercase; font-size: clamp(48px, 7vw, 110px); line-height: .85; }
+header p { color: #b9b7b0; max-width: 70ch; margin-top: 18px; }
+.dir { border-top: 1px solid var(--line); padding: 48px 0; display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; }
+.dir h2 { font-family: var(--f-display); font-weight: 800; font-size: 40px; line-height: 1; text-transform: uppercase; }
+.dir h2 small { display: block; font: 500 12px var(--f-mono); letter-spacing: .14em; color: var(--muted); margin-bottom: 10px; }
+.dir.fav h2 small { color: #ff4a1c; }
+.dir p { color: #c9c7c0; margin: 14px 0; }
+.dir dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 18px 0; font-size: 15px; }
+.dir dt { color: var(--muted); }
+.dir dd { margin: 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 18px 0; }
+td, th { padding: 7px 0; border-bottom: 1px solid var(--line); text-align: left; }
+td:last-child, th:last-child { text-align: right; font-family: var(--f-mono); }
+.links { display: flex; gap: 8px; flex-wrap: wrap; }
+.media { display: grid; gap: 12px; }
+.media video { width: 100%; background: #000; }
+.shots { display: grid; grid-template-columns: 1fr 1fr .42fr; gap: 10px; align-items: start; }
+.shots img { width: 100%; border: 1px solid var(--line); }
+.shots span { display: block; font: 500 11px var(--f-mono); color: var(--muted); margin-top: 6px; letter-spacing: .1em; text-transform: uppercase; }
+.rec { border: 1px solid #ff4a1c; padding: 28px; margin-top: 40px; }
+.rec h2 { font-family: var(--f-display); font-weight: 800; text-transform: uppercase; font-size: 32px; margin-bottom: 12px; }
+.rec li { margin: 8px 0; color: #d6d4ce; }
+@media (max-width: 900px) { .dir { grid-template-columns: 1fr; } .shots { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <span class="mono">GM Hybrid Club · Proposta · Fase 2</span>
+  <h1>Três direções</h1>
+  <p>Cada direção mostra a primeira tela e a seção “Um treino. Dois mundos.” com as fotos reais do cliente. Abra cada uma, role a página e use a barra embaixo para alternar entre P&amp;B e laranja-pista. Os vídeos mostram o movimento com o laranja.</p>
+</header>
+
+<section class="dir">
+  <div>
+    <h2><small>Direção A · Matéria viva</small>A Pista</h2>
+    <p>Uma pista de atletismo em WebGL corre sob o atleta, que vem na direção de quem lê, fazendo a pose de bíceps. A pista acelera conforme a rolagem. Os pilares viram raias, e a foto segue o cursor.</p>
+    <dl><dt>Assinatura</dt><dd>Pista que acelera com o scroll</dd><dt>Peso</dt><dd>Médio (1 shader, pausa fora da tela, fallback estático)</dd></dl>
+    <table>
+      <tr><th>Rubrica</th><th>1–5</th></tr>
+      <tr><td>Ideia</td><td>3</td></tr><tr><td>Momento de assinatura</td><td>3</td></tr><tr><td>Fidelidade à marca</td><td>4</td></tr>
+      <tr><td>Tipografia e composição</td><td>3</td></tr><tr><td>Qualidade do movimento</td><td>3</td></tr><tr><td>Acabamento</td><td>3</td></tr>
+      <tr><td>Performance e acessibilidade</td><td>3 (não medido)</td></tr>
+    </table>
+    <div class="links"><a class="btn btn--small" href="a.html">Abrir A</a><a class="btn btn--small btn--ghost" href="a.html?cor=laranja">A em laranja</a></div>
+  </div>
+  <div class="media">
+    <video src="midia/a.mp4" poster="midia/a-lj.webp" controls muted loop playsinline preload="metadata"></video>
+    <div class="shots"><div><img src="midia/a-pb.webp" alt="Direção A em P&B"><span>P&amp;B</span></div><div><img src="midia/a-lj.webp" alt="Direção A em laranja"><span>Laranja</span></div><div><img src="midia/a-m.webp" alt="Direção A no celular"><span>390 px</span></div></div>
+  </div>
+</section>
+
+<section class="dir fav">
+  <div>
+    <h2><small>Direção B · Narrativa por scroll · recomendada</small>O Split</h2>
+    <p>A tela é cortada na diagonal: de um lado FORÇA, em preto sobre off-white, do outro VELOCIDADE, em itálico com rastro. Ao rolar, as metades se abrem como portas e revelam o híbrido: os dois atletas juntos, a palavra HYBRID e a logo GM se desenhando. Os pilares passam na horizontal, como raias.</p>
+    <dl><dt>Assinatura</dt><dd>As metades se abrem e revelam a logo</dd><dt>Peso</dt><dd>Leve (só transform/opacity + 1 eixo de fonte)</dd></dl>
+    <table>
+      <tr><th>Rubrica</th><th>1–5</th></tr>
+      <tr><td>Ideia</td><td>4</td></tr><tr><td>Momento de assinatura</td><td>4</td></tr><tr><td>Fidelidade à marca</td><td>5</td></tr>
+      <tr><td>Tipografia e composição</td><td>4</td></tr><tr><td>Qualidade do movimento</td><td>4</td></tr><tr><td>Acabamento</td><td>3</td></tr>
+      <tr><td>Performance e acessibilidade</td><td>3 (não medido)</td></tr>
+    </table>
+    <div class="links"><a class="btn btn--small" href="b.html">Abrir B</a><a class="btn btn--small btn--ghost" href="b.html?cor=laranja">B em laranja</a></div>
+  </div>
+  <div class="media">
+    <video src="midia/b.mp4" poster="midia/b-lj.webp" controls muted loop playsinline preload="metadata"></video>
+    <div class="shots"><div><img src="midia/b-pb.webp" alt="Direção B em P&B"><span>P&amp;B</span></div><div><img src="midia/b-lj.webp" alt="Direção B em laranja"><span>Laranja</span></div><div><img src="midia/b-m.webp" alt="Direção B no celular"><span>390 px</span></div></div>
+  </div>
+</section>
+
+<section class="dir">
+  <div>
+    <h2><small>Direção C · Tipografia como imagem</small>Letra e Músculo</h2>
+    <p>Fundo claro, com as fotos dentro das letras de FORTE e RÁPIDO. No computador, o cursor estica uma palavra e comprime a outra: à esquerda manda a força, à direita a velocidade. Na seção seguinte, um número gigante fixo troca de 01 a 03 enquanto os blocos passam.</p>
+    <dl><dt>Assinatura</dt><dd>Cursor que estica as palavras</dd><dt>Peso</dt><dd>Muito leve</dd></dl>
+    <table>
+      <tr><th>Rubrica</th><th>1–5</th></tr>
+      <tr><td>Ideia</td><td>4</td></tr><tr><td>Momento de assinatura</td><td>3 (no celular não há cursor)</td></tr><tr><td>Fidelidade à marca</td><td>3 (fundo claro inverte a marca)</td></tr>
+      <tr><td>Tipografia e composição</td><td>5</td></tr><tr><td>Qualidade do movimento</td><td>3</td></tr><tr><td>Acabamento</td><td>3</td></tr>
+      <tr><td>Performance e acessibilidade</td><td>4 (não medido)</td></tr>
+    </table>
+    <div class="links"><a class="btn btn--small" href="c.html">Abrir C</a><a class="btn btn--small btn--ghost" href="c.html?cor=laranja">C em laranja</a></div>
+  </div>
+  <div class="media">
+    <video src="midia/c.mp4" poster="midia/c-lj.webp" controls muted loop playsinline preload="metadata"></video>
+    <div class="shots"><div><img src="midia/c-pb.webp" alt="Direção C em P&B"><span>P&amp;B</span></div><div><img src="midia/c-lj.webp" alt="Direção C em laranja"><span>Laranja</span></div><div><img src="midia/c-m.webp" alt="Direção C no celular"><span>390 px</span></div></div>
+  </div>
+</section>
+
+<section class="rec">
+  <h2>Recomendação</h2>
+  <ul>
+    <li><strong>Base: B, “O Split”.</strong> É a direção mais fiel à marca preta e branca, tem o momento de que as pessoas se lembram (as metades se abrindo e a logo aparecendo) e é a mais leve das três.</li>
+    <li><strong>Da C:</strong> as letras com foto dentro em uma seção calma, como o manifesto “Não é só treinar.”, sem depender do cursor.</li>
+    <li><strong>Da A:</strong> a lista em raias, com a foto seguindo o cursor, para “Como funciona” ou “Para quem é”.</li>
+    <li><strong>Cor: laranja-pista com parcimônia.</strong> Ele dá energia e significado (a cor da pista) sem trair o P&amp;B. Fica só na costura diagonal, nos botões principais, em uma palavra de destaque por seção e na barra de progresso. A logo continua branca.</li>
+  </ul>
+</section>
+</body>
+</html>
