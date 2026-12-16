@@ -10,10 +10,10 @@
 
 | Item | Decisão |
 |---|---|
-| Modo | **Site oficial** (o cliente já tem um site básico e quer um melhor). `[CONFIRMAR com o Miguel]` |
+| Modo | **Pitch/proposta** para mostrar ao cliente (confirmado pelo Miguel em 16/12). Homepage de impacto, CTAs demonstrativos, preview privado até o cliente aprovar e autorizar o uso dos assets |
 | Tipo | Landing page única (one-page) com âncoras |
 | Stack | React 19 + TypeScript + Vite + Tailwind 4 + GSAP (ScrollTrigger, SplitText) + Motion |
-| Deploy | Netlify (o cliente já usa: `gmhybridclub.netlify.app`) |
+| Deploy | Preview privado (Netlify, URL não indexada) só quando o Miguel pedir. Não substitui `gmhybridclub.netlify.app` nesta fase |
 | Domínio | Ainda não tem. Sugerir `gmhybridclub.com.br` `[CONFIRMAR disponibilidade e compra]` |
 | Idioma | Português (Brasil) |
 | Preços/orçamento | **Fora do site.** A seção "Planos" vira "Acompanhamento" sem valores; todo CTA leva ao WhatsApp |
@@ -123,7 +123,7 @@ No scroll (pin, scrub), a diagonal se fecha, as duas fotos se sobrepõem em cama
 | Muted | `#8C8A84` | `#888`/`#A5A5A5` atual |
 | Linha/raia | `#2A2926` | `#252525` atual |
 | Seção invertida | `#EDEBE6` com texto `#0A0A09` | CTA atual |
-| Acento (parcimônia) | **Opção A:** nenhum (P&B puro, fiel à logo). **Opção B:** laranja-pista `#FF4A1C` (cor de pista de atletismo), só na raia, no cursor e no estado de foco | `[DECISÃO do Miguel]` |
+| Acento (parcimônia) | **Explorar as duas na Fase 2 e escolher pela estética** (Miguel delegou): **A** P&B puro, fiel à logo; **B** laranja-pista `#FF4A1C` só na raia, no cursor e no foco. Cada direção da Fase 2 é mostrada nas duas variantes (toggle na página de comparação), com recomendação justificada | Decisão delegada |
 
 ### 2.5 Tipografia
 - Display com eixo de largura/peso para o efeito FORTE↔RÁPIDO. Candidatas: **Unbounded**, **Anybody** (eixo `wdth` 50–150 + itálico), **Big Shoulders Display**. Favorita: **Anybody** (o eixo de largura sozinho conta a história "condensado/pesado → largo/veloz").
@@ -199,8 +199,8 @@ Regras: só `transform`/`opacity` (exceto eixo de fonte, testado em fps); `prefe
 - [ ] **Arquivo da logo** (SVG ideal)
 - [ ] **2 fotos originais** (bíceps outdoor + corrida de perfil)
 - [ ] Fotos extras (ou @ do Instagram para `find-photos-instagram`)
-- [ ] Confirmar modo: site oficial (substitui o atual) ou pitch
-- [ ] Acento de cor: P&B puro ou laranja-pista
+- [x] Modo: pitch/proposta para o cliente (16/12)
+- [x] Acento de cor: delegado, decidir pela estética na Fase 2 (16/12)
 - [ ] Nome completo do treinador, formação/CREF, história curta
 - [ ] Instagram e outras redes
 - [ ] Etapas reais do acompanhamento (usa app? avaliação inicial? frequência de ajustes?)
