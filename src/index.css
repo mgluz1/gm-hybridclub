@@ -147,16 +147,17 @@ html[data-cor="pb"] .seam line { stroke: transparent; }
   .pane--l { clip-path: polygon(0 0, 100% 0, 100% 46%, 0 58%); }
   .pane--r { clip-path: polygon(0 58%, 100% 46%, 100% 100%, 0 100%); }
   .fig--forca { left: 66%; height: 56svh; bottom: auto; top: 4svh; }
-  .fig--corrida { left: 66%; height: 46svh; }
+  .fig--corrida { left: 74%; height: 40svh; bottom: 11svh; }
   .word--forte { top: 12svh; font-size: 27vw; }
-  .word--rapido { right: auto; left: var(--pad); bottom: 31svh; font-size: 17vw; }
+  .word--rapido { right: auto; left: var(--pad); bottom: 28svh; font-size: 13vw; }
   .hero-copy { color: var(--color-ink); max-width: none; right: var(--pad); bottom: 4svh; }
   .hero-copy .mono, .hero-copy p { display: none; }
   .hero-copy .btns { display: grid; }
+  .hero-copy .btn--ghost { display: none; }
   .hero-copy .btn--ghost { color: var(--color-ink); }
   .seam, .progress { display: none; }
-  .fused__figs { height: 58svh; }
-  .fused__figs img + img { margin-left: -12vh; }
+  .fused__figs { height: 48svh; }
+  .fused__figs img + img { margin-left: -20svh; }
 }
 
 /* ============ Manifesto ============ */
@@ -182,9 +183,12 @@ html[data-cor="pb"] .seam line { stroke: transparent; }
   color: transparent; -webkit-text-stroke: 1px #35342f; pointer-events: none; }
 .panel--w:nth-child(even) .num { right: var(--pad); }
 .panel--w:nth-child(odd) .num { left: 38vw; }
-.frame { position: relative; z-index: 1; height: 68svh; overflow: hidden; background: var(--color-surface); }
+.frame { position: relative; z-index: 1; height: 72svh; aspect-ratio: 4 / 5; width: auto; max-width: 100%; justify-self: center; overflow: hidden; background: var(--color-surface); }
 .frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-out-expo); }
 .frame:hover img { transform: scale(1.03); }
+/* enquadramento: corpo inteiro, da cabeça aos pés */
+.frame img[src*="forca"] { object-position: 46% 52%; }
+.frame img[src*="corrida"] { object-position: 62% 54%; }
 .txt { position: relative; z-index: 1; max-width: 46ch; }
 .txt .mono { color: var(--accent); }
 .txt h3 { font-size: var(--fs-h3); margin: 18px 0 22px; }
@@ -204,7 +208,7 @@ html[data-cor="pb"] .seam line { stroke: transparent; }
   .panel { width: auto; height: auto; min-height: 100svh; padding: 96px var(--pad); }
   .panel--intro h2 { font-size: 15vw; }
   .panel--w { grid-template-columns: 1fr; gap: 28px; align-content: center; }
-  .panel--w .frame { order: -1; height: 52svh; }
+  .panel--w .frame { order: -1; height: min(56svh, 112vw); }
   .panel .num { font-size: 34svh; }
   .lanes { display: none; }
 }
