@@ -296,3 +296,8 @@ Não rodado ainda (honestidade): Impeccable (`polish` + detector), review-animat
 
 ## 12. Notas da rubrica (próximos ciclos)
 _(preencher)_
+
+## Deploy (16/12)
+- Produção na Netlify: https://gm-hybridclub-proposta.netlify.app (projeto novo `gm-hybridclub-proposta`, separado do site atual do cliente).
+- Mantido `noindex` + robots `Disallow` (é proposta). Tirar antes de virar o site oficial.
+- Deploy manual (sem Git CD): repetir com o comando do MCP da Netlify a cada mudança.
