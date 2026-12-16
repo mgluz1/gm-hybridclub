@@ -1,7 +1,7 @@
 # GM HYBRID CLUB — Plano do site premium
 
 > Memória do projeto entre sessões. Fluxo: skill `site-premium-animado` (MGLabs).
-> **Fase atual: 1 — Discovery (parcial). Bloqueado: arquivos de logo e fotos.**
+> **Fase atual: 1 — Discovery. Assets recebidos e tratados; falta abrir referências de alto nível. Próximo: Fase 2 (3 direções).**
 > Última atualização: 16/12/2026
 
 ---
@@ -52,21 +52,22 @@
 
 Leitura: marca **monocromática, preto e branco, seca e esportiva**. A logo (GM com "HYBRIDCLUB" embaixo, branca sobre preto) confirma. O redesign mantém o P&B como DNA e acrescenta temperatura e no máximo um acento (ver 2.4).
 
-### 1.4 Inventário de assets
-| Arquivo | O que mostra | Status |
-|---|---|---|
-| Logo GM / HYBRIDCLUB (branca sobre preto) | Marca oficial | **Faltando.** Não está no site (lá a logo é texto em Arial). Miguel tem o arquivo no chat |
-| Foto 1: cliente correndo ao ar livre, pose de bíceps | Força + outdoor | **Faltando.** Miguel tem no chat |
-| Foto 2: cliente correndo de perfil | Velocidade | **Faltando.** Miguel tem no chat |
+### 1.4 Inventário de assets (recebidos em 16/12, zip do Miguel)
+| Arquivo | O que mostra | Dimensões | Qualidade / uso |
+|---|---|---|---|
+| `public/brand/gm-hybridclub-logo.svg` | Logo GM + "HYBRIDCLUB", branca, vetor (sem script) | viewBox 628×346 | Excelente. Base para animar stroke → fill |
+| `public/brand/gm-hybridclub-logo.png` | Mesma logo, fundo transparente | 1800×992 | Boa (fallback/OG) |
+| `public/photos/original/forca-biceps-outdoor.jpg` | Duplo bíceps correndo na rua, óculos, manguito preto, luz de fim de tarde | 1023×1536 | Boa. Lado **FORÇA** da hero |
+| `public/photos/original/corrida-perfil.jpg` | Correndo de perfil para a direita, passada aberta | 1021×1536 | Boa. Lado **VELOCIDADE** da hero |
+| `public/photos/original/academia-espelho.jpg` | Selfie no espelho do vestiário, pose lateral | 437×588 | **Baixa resolução e selfie.** Só em tamanho pequeno (até ~300px de largura): "Sobre"/bastidores, cartão polaroid. Nunca em tela cheia |
 
-O site atual **não tem nenhuma imagem** (`<img>` ou background). Tudo vem do Miguel.
+Tratamento feito (`public/photos/bw/` e `public/photos/cutout/`):
+- Gradação P&B própria: autocontraste + contraste 1,25 + grão leve, mapeada entre preto quente `#0A0A09` e off-white `#EDEBE6`. Une a luz das 3 fotos.
+- Recorte do atleta com rembg (isnet-general-use): PNG transparente colorido e P&B das 3. Recortes limpos, inclusive mãos e tênis.
+- Atenção: shorts pretos somem sobre fundo preto. Na hero, pôr o recorte sobre fundo de foto em P&B escurecida, raia clara ou meio-tom (`#141412`+), ou usar luz de recorte (rim light) via gradiente.
+- Pendente na Fase 3: versões AVIF/WebP 640/1024/1600 com `sharp`.
 
-Pedidos de asset, por prioridade:
-1. Logo em **SVG** ou PNG grande com fundo transparente (se só houver PNG sobre preto, vetorizo).
-2. As 2 fotos na **resolução original** (não o print do WhatsApp/Instagram).
-3. Desejável: 4 a 8 fotos extras (academia/levantamento, treino de corrida, prova, close de tênis/mãos/giz). Com 2 fotos só, o site fica no limite, porque toda seção com imagem repete as mesmas. Alternativa: rodar a skill `find-photos-instagram` no perfil do cliente `[CONFIRMAR @ do Instagram]`.
-
-Tratamento previsto: recorte do atleta nas duas fotos (PNG/WebP com transparência) para o 2.5D da hero; gradação P&B de alto contraste com grão para igualar luz e cor entre fotos tiradas em momentos diferentes; versões AVIF/WebP 640/1024/1600/2400 com `sharp`.
+Limite do material: 2 fotos boas (1536px de altura, suficiente para meia tela em retina, no limite em tela cheia) + 1 selfie pequena. O site não pode depender de muitas imagens; a tipografia e a raia carregam as outras seções. Mais fotos (treino de força na academia, prova, detalhes) subiriam o teto `[pedir ao cliente]`.
 
 ### 1.5 Referência de nicho: joaocastro.fit (o que levar e o que não copiar)
 | Técnica | Leva? | Como fica no GM |
@@ -196,8 +197,8 @@ Regras: só `transform`/`opacity` (exceto eixo de fonte, testado em fps); `prefe
 
 ## 6. Pendências (dependem do Miguel/cliente)
 
-- [ ] **Arquivo da logo** (SVG ideal)
-- [ ] **2 fotos originais** (bíceps outdoor + corrida de perfil)
+- [x] Arquivo da logo (SVG) — recebido 16/12
+- [x] Fotos originais (bíceps, corrida, selfie academia) — recebidas 16/12
 - [ ] Fotos extras (ou @ do Instagram para `find-photos-instagram`)
 - [x] Modo: pitch/proposta para o cliente (16/12)
 - [x] Acento de cor: delegado, decidir pela estética na Fase 2 (16/12)
