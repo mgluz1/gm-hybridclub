@@ -12,7 +12,7 @@ export function Alunos() {
       </div>
       <figure style={{ margin: 0 }}>
         <blockquote style={{ margin: 0 }}><p className="quote-main">{main.texto}</p></blockquote>
-        <figcaption className="quote-by mono">{main.nome} · {main.papel}</figcaption>
+        <figcaption className="quote-by mono">{main.papel}</figcaption>
       </figure>
       <div className="evo">
         <div className="evo__head">
@@ -33,7 +33,7 @@ export function Alunos() {
       </div>
       <div className="quotes-sm">
         {rest.map((d) => (
-          <blockquote key={d.nome}><p>“{d.texto}”</p><footer className="mono">{d.nome} · {d.papel}</footer></blockquote>
+          <blockquote key={d.texto}><p>“{d.texto}”</p><footer className="mono">{d.papel}</footer></blockquote>
         ))}
       </div>
     </section>

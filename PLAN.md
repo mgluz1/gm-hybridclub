@@ -303,6 +303,7 @@ _(preencher)_
 - Deploy manual (sem Git CD): repetir com o comando do MCP da Netlify a cada mudança.
 
 ## Fotos novas (18/12)
-- Antes/depois de aluno (cortina = antes, vestiário = depois) na seção Alunos, com [CONFIRMAR] nome, tempo de acompanhamento e autorização de uso das fotos.
+- Antes/depois de aluno (cortina = antes, vestiário = depois) na seção Alunos, rostos cortados, sem nome; [CONFIRMAR] tempo de acompanhamento e autorização de uso das fotos.
 - Pose de peitoral lateral do treinador na seção Sobre (no lugar da selfie do espelho, que segue no Método 03).
 - Originais em assets-src/original; tratamento P&B igual ao resto (depois com sombras levantadas, foto contra a luz).
+- 18/12: nomes dos alunos removidos dos depoimentos (pedido do Miguel).

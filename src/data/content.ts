@@ -75,12 +75,12 @@ export const alunos = {
   intro: "Resultados construídos com consistência.",
   evolucao: {
     titulo: "Evolução de aluno",
-    pendente: "Nome do aluno, tempo de acompanhamento e autorização de uso das fotos",
+    pendente: "Tempo de acompanhamento e autorização de uso das fotos",
   },
   depoimentos: [
-    { nome: "Gabriel M", papel: "Aluno", texto: "Evolui muito com seus treinos, estou conseguindo melhorar meu físico e melhorar minha performance na corrida. Muito bom!" },
-    { nome: "Ariela Mel", papel: "Aluna", texto: "Amigo eu não falei, mas eu to feliz demais com nossos treinos e o tanto que eu já desenvolvi, cê é 10." },
-    { nome: "Thalita C", papel: "Aluna", texto: "Estou conseguindo melhorar muito meu físico com seus treinos, estou muito satisfeita." },
+    { papel: "Aluno", texto: "Evolui muito com seus treinos, estou conseguindo melhorar meu físico e melhorar minha performance na corrida. Muito bom!" },
+    { papel: "Aluna", texto: "Amigo eu não falei, mas eu to feliz demais com nossos treinos e o tanto que eu já desenvolvi, cê é 10." },
+    { papel: "Aluna", texto: "Estou conseguindo melhorar muito meu físico com seus treinos, estou muito satisfeita." },
   ],
 };
 
