@@ -13,6 +13,9 @@ export const img = {
   forcaFoto: "/photos/web/forca-biceps-outdoor-bw.webp",
   corridaFoto: "/photos/web/corrida-perfil-bw.webp",
   espelho: "/photos/web/academia-espelho-bw.webp",
+  treinadorPose: "/photos/web/treinador-pose-lado-bw.webp",
+  alunoAntes: "/photos/web/aluno-antes-bw.webp",
+  alunoDepois: "/photos/web/aluno-depois-bw.webp",
 };
 
 export const nav = [
@@ -70,6 +73,10 @@ export const paraQuem = {
 export const alunos = {
   title: "Quem vive o método",
   intro: "Resultados construídos com consistência.",
+  evolucao: {
+    titulo: "Evolução de aluno",
+    pendente: "Nome do aluno, tempo de acompanhamento e autorização de uso das fotos",
+  },
   depoimentos: [
     { nome: "Gabriel M", papel: "Aluno", texto: "Evolui muito com seus treinos, estou conseguindo melhorar meu físico e melhorar minha performance na corrida. Muito bom!" },
     { nome: "Ariela Mel", papel: "Aluna", texto: "Amigo eu não falei, mas eu to feliz demais com nossos treinos e o tanto que eu já desenvolvi, cê é 10." },

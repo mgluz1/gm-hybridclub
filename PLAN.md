@@ -301,3 +301,8 @@ _(preencher)_
 - Produção na Netlify: https://gm-hybridclub-proposta.netlify.app (projeto novo `gm-hybridclub-proposta`, separado do site atual do cliente).
 - Mantido `noindex` + robots `Disallow` (é proposta). Tirar antes de virar o site oficial.
 - Deploy manual (sem Git CD): repetir com o comando do MCP da Netlify a cada mudança.
+
+## Fotos novas (18/12)
+- Antes/depois de aluno (cortina = antes, vestiário = depois) na seção Alunos, com [CONFIRMAR] nome, tempo de acompanhamento e autorização de uso das fotos.
+- Pose de peitoral lateral do treinador na seção Sobre (no lugar da selfie do espelho, que segue no Método 03).
+- Originais em assets-src/original; tratamento P&B igual ao resto (depois com sombras levantadas, foto contra a luz).
