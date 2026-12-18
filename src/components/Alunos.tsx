@@ -1,5 +1,6 @@
 import { alunos as a, img } from "../data/content";
 import { Confirmar } from "./Confirmar";
+import { AntesDepois } from "./AntesDepois";
 
 // Depoimentos reais do site atual. Um em destaque (o que fala dos dois mundos), dois menores.
 export function Alunos() {
@@ -19,17 +20,8 @@ export function Alunos() {
           <p className="mono">{a.evolucao.titulo}</p>
           <Confirmar>{a.evolucao.pendente}</Confirmar>
         </div>
-        <div className="evo__pair">
-          <figure className="evo__fig">
-            <img src={img.alunoAntes} alt="Aluno no início do acompanhamento, de frente" loading="lazy" width={600} height={800} />
-            <figcaption className="mono">Antes</figcaption>
-          </figure>
-          <span className="evo__arrow" aria-hidden="true">→</span>
-          <figure className="evo__fig evo__fig--depois">
-            <img src={img.alunoDepois} alt="O mesmo aluno depois do acompanhamento, mais definido" loading="lazy" width={600} height={800} />
-            <figcaption className="mono">Depois</figcaption>
-          </figure>
-        </div>
+        <p className="evo__hint">Arraste a linha para comparar.</p>
+        <AntesDepois antes={img.alunoAntes} depois={img.alunoDepois} />
       </div>
       <div className="quotes-sm">
         {rest.map((d) => (

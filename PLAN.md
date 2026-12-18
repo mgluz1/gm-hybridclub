@@ -307,3 +307,4 @@ _(preencher)_
 - Pose de peitoral lateral do treinador na seção Sobre (no lugar da selfie do espelho, que segue no Método 03).
 - Originais em assets-src/original; tratamento P&B igual ao resto (depois com sombras levantadas, foto contra a luz).
 - 18/12: nomes dos alunos removidos dos depoimentos (pedido do Miguel).
+- 18/12: antes/depois virou comparador interativo (arrastar com mouse/toque, setas no teclado, dica animada ao entrar na tela).
