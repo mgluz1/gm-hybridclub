@@ -308,3 +308,4 @@ _(preencher)_
 - Originais em assets-src/original; tratamento P&B igual ao resto (depois com sombras levantadas, foto contra a luz).
 - 18/12: nomes dos alunos removidos dos depoimentos (pedido do Miguel).
 - 18/12: antes/depois virou comparador interativo (arrastar com mouse/toque, setas no teclado, dica animada ao entrar na tela).
+- 18/12: seção Alunos renomeada para 'Antes e depois' (título, nav); removidos o subtítulo e o depoimento em destaque (Gabriel); mantidos 2 depoimentos menores.

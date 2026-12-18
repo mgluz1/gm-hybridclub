@@ -21,7 +21,7 @@ export const img = {
 export const nav = [
   { href: "#metodo", label: "Método" },
   { href: "#como-funciona", label: "Como funciona" },
-  { href: "#alunos", label: "Alunos" },
+  { href: "#alunos", label: "Antes e depois" },
   { href: "#sobre", label: "Sobre" },
 ];
 
@@ -71,8 +71,7 @@ export const paraQuem = {
 };
 
 export const alunos = {
-  title: "Quem vive o método",
-  intro: "Resultados construídos com consistência.",
+  title: "Antes e depois",
   evolucao: {
     titulo: "Evolução de aluno",
     pendente: "Tempo de acompanhamento e autorização de uso das fotos",

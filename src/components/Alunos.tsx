@@ -2,19 +2,12 @@ import { alunos as a, img } from "../data/content";
 import { Confirmar } from "./Confirmar";
 import { AntesDepois } from "./AntesDepois";
 
-// Depoimentos reais do site atual. Um em destaque (o que fala dos dois mundos), dois menores.
+// Seção "Antes e depois": comparador interativo + dois depoimentos reais do site atual.
 export function Alunos() {
-  const [main, ...rest] = a.depoimentos;
+  const [, ...rest] = a.depoimentos;
   return (
     <section className="alunos" id="alunos" aria-labelledby="alunos-h">
-      <div className="sec-head">
-        <h2 id="alunos-h" className="display d-cond" data-reveal>{a.title}</h2>
-        <p>{a.intro}</p>
-      </div>
-      <figure style={{ margin: 0 }}>
-        <blockquote style={{ margin: 0 }}><p className="quote-main">{main.texto}</p></blockquote>
-        <figcaption className="quote-by mono">{main.papel}</figcaption>
-      </figure>
+      <h2 id="alunos-h" className="display d-cond alunos__title" data-reveal>{a.title}</h2>
       <div className="evo">
         <div className="evo__head">
           <p className="mono">{a.evolucao.titulo}</p>
