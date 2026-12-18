@@ -76,11 +76,6 @@ export const alunos = {
     titulo: "Evolução de aluno",
     pendente: "Tempo de acompanhamento e autorização de uso das fotos",
   },
-  depoimentos: [
-    { papel: "Aluno", texto: "Evolui muito com seus treinos, estou conseguindo melhorar meu físico e melhorar minha performance na corrida. Muito bom!" },
-    { papel: "Aluna", texto: "Amigo eu não falei, mas eu to feliz demais com nossos treinos e o tanto que eu já desenvolvi, cê é 10." },
-    { papel: "Aluna", texto: "Estou conseguindo melhorar muito meu físico com seus treinos, estou muito satisfeita." },
-  ],
 };
 
 export const sobre = {

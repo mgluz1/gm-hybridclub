@@ -309,3 +309,4 @@ _(preencher)_
 - 18/12: nomes dos alunos removidos dos depoimentos (pedido do Miguel).
 - 18/12: antes/depois virou comparador interativo (arrastar com mouse/toque, setas no teclado, dica animada ao entrar na tela).
 - 18/12: seção Alunos renomeada para 'Antes e depois' (título, nav); removidos o subtítulo e o depoimento em destaque (Gabriel); mantidos 2 depoimentos menores.
+- 18/12: removidos também os 2 depoimentos menores; seção Antes e depois só tem o comparador.
