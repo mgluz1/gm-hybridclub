@@ -35,6 +35,11 @@
   --fs-h3: clamp(40px, 5.2vw, 90px);
 }
 html[data-cor="pb"] { --accent: var(--color-ink); }
+/* Alternativas de destaque (todas ≥ 4,5:1 sobre o fundo escuro, texto escuro nos botões) */
+html[data-cor="volt"]     { --accent: #d4ff3a; --accent-on-light: #4f6100; }
+html[data-cor="azul"]     { --accent: #3d6bff; --accent-on-light: #1f45d1; }
+html[data-cor="vermelho"] { --accent: #e8322b; --accent-on-light: #b01d18; }
+html[data-cor="ouro"]     { --accent: #d8b36a; --accent-on-light: #7d5a17; }
 
 html { scroll-behavior: smooth; }
 body {

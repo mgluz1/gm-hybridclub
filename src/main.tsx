@@ -3,8 +3,9 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App";
 
-// ?cor=pb mostra a variante preto e branco (comparação da proposta)
-if (new URLSearchParams(location.search).get("cor") === "pb") document.documentElement.dataset.cor = "pb";
+// ?cor=pb | volt | azul | vermelho | ouro troca a cor de destaque (comparação da proposta)
+const cor = new URLSearchParams(location.search).get("cor");
+if (cor && ["pb", "volt", "azul", "vermelho", "ouro"].includes(cor)) document.documentElement.dataset.cor = cor;
 
 const root = document.getElementById("root")!;
 const app = (
