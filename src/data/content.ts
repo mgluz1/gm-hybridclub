@@ -72,10 +72,10 @@ export const paraQuem = {
 };
 
 export const alunos = {
-  title: "Antes e depois",
-  evolucao: {
-    titulo: "Evolução de aluno",
-  },
+  kicker: "Evolução de aluno",
+  title: ["Antes", "e depois"],
+  dica: "Arraste a linha para comparar.",
+  cta: "Falar no WhatsApp",
 };
 
 export const sobre = {

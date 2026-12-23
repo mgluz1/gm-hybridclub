@@ -313,3 +313,4 @@ _(preencher)_
 - 23/12: nome (Gustavo Mota Lima) e história na seção Sobre, texto do próprio treinador com ajuste de pontuação. Pendentes em Sobre: formação/CREF e Instagram.
 - 23/12: Instagrams @gustavomotafit e @gm.hybridclub em Sobre e no rodapé; campo formação/CREF removido a pedido do Miguel.
 - 23/12: a pedido do Miguel, retirados os 3 selos [CONFIRMAR] (etapas, perfis, antes/depois). Autorização escrita das fotos do aluno segue como pendência fora do site.
+- 23/12: a pedido do Miguel, redesenhada a tela "Antes e depois": fotos alinhadas pelo corpo (só escala, rotação e posição, sem deformar), mesmo fundo de estúdio e exposição de pele igualada; comparador grande com rótulos, botões Antes / Comparar / Depois e chamada para o WhatsApp.
