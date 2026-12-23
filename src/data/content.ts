@@ -3,6 +3,10 @@
 // Regra do projeto: nenhum preço ou orçamento no site.
 
 export const WHATSAPP = "https://wa.me/message/OOP23MHMHNQLD1";
+export const INSTAGRAM = [
+  { handle: "@gustavomotafit", url: "https://www.instagram.com/gustavomotafit" },
+  { handle: "@gm.hybridclub", url: "https://www.instagram.com/gm.hybridclub" },
+];
 
 // srcset com as larguras geradas (480, 768 e original ~1023)
 export const srcset = (src: string) => `${src.replace(".webp", "-480.webp")} 480w, ${src.replace(".webp", "-768.webp")} 768w, ${src} 1023w`;
@@ -86,7 +90,6 @@ export const sobre = {
     "Comecei na musculação em 2019. A partir dali encontrei algo de que realmente gostava, mas sentia que faltava alguma coisa. Em 2025 comecei na corrida de rua: mal conseguia correr 1 km sem parar, por falta de preparo físico.",
     "Mantendo a constância e estudando a melhor forma de evoluir nos dois esportes, hoje já fiz 2 meias maratonas, corro regularmente e mantenho um shape natural que muitos duvidam. Consigo conciliar o ganho de massa muscular com o ganho de velocidade e leveza na corrida, e posso te ajudar também.",
   ],
-  pendentes: ["Formação e CREF", "Instagram"],
 };
 
 export const contato = {

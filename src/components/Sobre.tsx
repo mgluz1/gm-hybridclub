@@ -1,5 +1,4 @@
-import { img, sobre as s } from "../data/content";
-import { Confirmar } from "./Confirmar";
+import { img, sobre as s, INSTAGRAM } from "../data/content";
 
 export function Sobre() {
   return (
@@ -10,7 +9,9 @@ export function Sobre() {
         <p className="sobre__nome mono">{s.nome}</p>
         <p className="lead">{s.texto}</p>
         <div className="sobre__historia">{s.historia.map((t) => <p key={t}>{t}</p>)}</div>
-        <ul className="pend">{s.pendentes.map((x) => <li key={x}><Confirmar>{x}</Confirmar></li>)}</ul>
+        <ul className="redes" aria-label="Instagram">
+          {INSTAGRAM.map((i) => <li key={i.url}><a className="btn btn--ghost" href={i.url} target="_blank" rel="noopener" aria-label={`Instagram ${i.handle}`}>{i.handle} ↗</a></li>)}
+        </ul>
       </div>
     </section>
   );
