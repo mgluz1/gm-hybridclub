@@ -310,3 +310,4 @@ _(preencher)_
 - 18/12: antes/depois virou comparador interativo (arrastar com mouse/toque, setas no teclado, dica animada ao entrar na tela).
 - 18/12: seção Alunos renomeada para 'Antes e depois' (título, nav); removidos o subtítulo e o depoimento em destaque (Gabriel); mantidos 2 depoimentos menores.
 - 18/12: removidos também os 2 depoimentos menores; seção Antes e depois só tem o comparador.
+- 23/12: nome (Gustavo Mota Lima) e história na seção Sobre, texto do próprio treinador com ajuste de pontuação. Pendentes em Sobre: formação/CREF e Instagram.
