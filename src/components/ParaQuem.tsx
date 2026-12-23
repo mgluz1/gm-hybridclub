@@ -1,12 +1,10 @@
 import { img, paraQuem as p, srcset } from "../data/content";
-import { Confirmar } from "./Confirmar";
 
 export function ParaQuem() {
   return (
     <section className="para on-light" id="para-quem" aria-labelledby="para-h">
       <div>
         <h2 id="para-h" className="display d-cond" data-reveal>{p.title}</h2>
-        {p.confirmar && <p style={{ marginTop: 20 }}><Confirmar>Confirmar perfis</Confirmar></p>}
       </div>
       <ul className="perfis">
         {p.perfis.map((x) => (

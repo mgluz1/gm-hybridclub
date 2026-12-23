@@ -64,9 +64,6 @@ p { text-wrap: pretty; }
 .accent { color: var(--accent); }
 .wrap { padding-inline: var(--pad); }
 
-/* selo de conteúdo a confirmar (proposta) */
-.confirmar { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px dashed currentColor; color: #e0b04a;
-  font: 500 11px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; vertical-align: middle; }
 
 /* ============ Botões ============ */
 .btn {

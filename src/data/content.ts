@@ -1,5 +1,4 @@
 // Conteúdo do site. Textos vindos do site atual do cliente (gmhybridclub.netlify.app).
-// Tudo que não foi confirmado pelo cliente está marcado com `confirmar: true` e aparece na tela com o selo [CONFIRMAR].
 // Regra do projeto: nenhum preço ou orçamento no site.
 
 export const WHATSAPP = "https://wa.me/message/OOP23MHMHNQLD1";
@@ -55,7 +54,6 @@ export const metodo = {
 export const comoFunciona = {
   title: "Como funciona",
   intro: "Acompanhamento 100% online, em ciclos mensais ou trimestrais.",
-  confirmar: true, // ordem e detalhe das etapas deduzidos do site atual
   etapas: [
     { n: "01", title: "Conversa inicial", text: "Você conta sua rotina, seu nível e seu objetivo pelo WhatsApp." },
     { n: "02", title: "Plano individual", text: "Musculação e corrida montadas numa estratégia só, encaixada na sua semana." },
@@ -66,7 +64,6 @@ export const comoFunciona = {
 
 export const paraQuem = {
   title: "Para quem é",
-  confirmar: true, // perfis deduzidos da proposta do site atual
   perfis: [
     { n: "A", text: "Você corre e quer ficar mais forte sem perder ritmo." },
     { n: "B", text: "Você treina musculação e quer começar a correr, ou correr melhor." },
@@ -78,7 +75,6 @@ export const alunos = {
   title: "Antes e depois",
   evolucao: {
     titulo: "Evolução de aluno",
-    pendente: "Tempo de acompanhamento e autorização de uso das fotos",
   },
 };
 
